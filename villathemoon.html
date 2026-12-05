@@ -186,6 +186,8 @@ details.acc p{margin:0;padding:0 16px 16px 64px;color:var(--mute);font-size:15px
 @media print{body *{visibility:hidden}#printCard,#printCard *{visibility:visible}#printCard{position:fixed;left:50%;top:30px;transform:translateX(-50%);box-shadow:none}}
 </style>
 <meta name="robots" content="noindex, follow">
+<!-- ölçüm yalnız demo sayfasında: müşteri rehberlerine kopyalarken bu satırı kaldırın -->
+<script src="/ka.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -282,9 +284,11 @@ const V={
   instagram:'https://www.instagram.com/villathemoon_/',insta:'@villathemoon_',
   wifi:{ssid:'VillaTheMoon_Guest',pass:'hosgeldiniz'},checkin:'14:00',checkout:'11:00',nights:3,
   lat:36.696,lon:28.795,address:'Örnek Mah. Defne Sok. No: 12, Dalaman / Muğla (demo adres)',rate:55.4,maps:'https://maps.app.goo.gl/WWQJjqZfG9EFNveHA',currency:'€',
-  publicUrl:'https://www.konukrehber.com/villathemoon'
+  publicUrl:'https://www.konukrehber.com/villathemoon',
+  pay:['cash','card','iban'] /* işletmenin kabul ettiği ödeme yolları: cash, card (POS), iban, link */
 };
 const L3=(tr,en,de)=>({tr,en,de});
+const PAY={cash:L3('Nakit','Cash','Bar'),card:L3('Kredi kartı (POS)','Card (POS terminal)','Karte (Kartenterminal)'),iban:L3('Havale / IBAN','Bank transfer','Überweisung'),link:L3('Online ödeme linki','Online payment link','Online-Zahlungslink')};
 const T={
   hello:L3('Hoş geldiniz, {g} ailesi','Welcome, {g} family','Willkommen, Familie {g}'),
   sub:L3('140 m² · göl ve deniz manzarası · havalimanına 5 dk','140 m² · lake & sea views · 5 min to the airport','140 m² · See- und Meerblick · 5 Min. zum Flughafen'),
@@ -309,7 +313,7 @@ const T={
   feat:L3('Tatilinizi güzelleştirin','Make the most of your stay','Machen Sie mehr aus Ihrem Urlaub'),featLead:L3('Ev sahibinizin seçtiği deneyimler, tek dokunuşla.','Hand-picked by your host, one tap away.','Von Ihrem Gastgeber ausgewählt, mit einem Tipp.'),
   house:L3('Ev rehberi','House guide','Hausführer'),houseLead:L3('Evin nasıl çalıştığına dair her şey.','Everything about how the house works.','Alles über das Haus.'),
   explore:L3('Çevreyi keşfedin','Explore the area','Umgebung entdecken'),exploreLead:L3('Ev sahibinizin yakındaki favorileri.','Your host’s favourite places nearby.','Lieblingsorte Ihres Gastgebers.'),
-  services:L3('Hizmetler','Services','Services'),servicesLead:L3('Biz ayarlayalım. Ödeme yerinde ya da ev sahibinize.','We arrange it. Pay on the spot or to your host.','Wir organisieren es. Zahlung vor Ort oder beim Gastgeber.'),
+  services:L3('Hizmetler','Services','Services'),servicesLead:L3('Biz ayarlayalım. Ödeme yerinde ya da ev sahibinize','We arrange it. Pay on the spot or to your host','Wir organisieren es. Zahlung vor Ort oder beim Gastgeber'),payL:L3('Ödeme','Payment','Zahlung'),
   ask:L3('Talep et','Request','Anfragen'),pp:L3('kişi başı','per person','pro Person'),each:L3('tek sefer','one-off','einmalig'),
   help:L3('Yardım','Help','Hilfe'),helpLead:L3('Bir sorun mu var? Hemen ilgilenelim.','Something wrong? We’ll fix it fast.','Ein Problem? Wir kümmern uns sofort.'),
   issue:L3('Sorun bildir','Report a problem','Problem melden'),issueLead:L3('Su, elektrik, klima, havuz… Kısa bir mesaj yeter, ekip yönlendirilir.','Water, power, A/C, pool… A short note is enough, we send the team.','Wasser, Strom, Klima, Pool… Eine kurze Nachricht genügt.'),
@@ -318,7 +322,7 @@ const T={
   scan:L3('Misafir rehberiniz için okutun','Scan for your guest guide','Scannen für Ihren Gästeführer'),
   scanSub:L3('Uygulama indirmeye gerek yok','No app download needed','Kein App-Download nötig'),
   print:L3('Yazdır','Print','Drucken'),printNo:L3('Önizlemede yazdırma kapalı; yayınlanan sitede çalışır.','Printing is off in this preview; it works on the live site.','Drucken ist in der Vorschau aus; auf der Live-Seite möglich.'),
-  powered:L3('Konuk ile hazırlandı','Made with Konuk','Erstellt mit Konuk'),panel:L3('Ev sahibi paneli (demo)','Host panel (demo)','Gastgeber-Panel (Demo)'),
+  powered:L3('Konuk Rehber ile hazırlandı','Made with Konuk Rehber','Erstellt mit Konuk Rehber'),panel:L3('Ev sahibi paneli (demo)','Host panel (demo)','Gastgeber-Panel (Demo)'),
   date:L3('Tarih','Date','Datum'),people:L3('Kişi sayısı','Guests','Personen'),note:L3('Not (isteğe bağlı)','Note (optional)','Notiz (optional)'),
   send:L3('WhatsApp ile gönder','Send via WhatsApp','Per WhatsApp senden'),sent:L3('Talebiniz iletildi','Request sent','Anfrage gesendet'),
   total:L3('Tahmini tutar','Estimated total','Geschätzter Betrag'),what:L3('Ne oldu?','What happened?','Was ist passiert?'),
@@ -408,6 +412,7 @@ function render(){
  $('#insta').href=V.instagram;$('#insta').innerHTML=`<i>${svgI('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>')}</i><span>${esc(V.insta)}<small>${t(T.follow)}</small></span><b>→</b>`;
  $('#wifiLbl').textContent=t(T.wifi);$('#wifiName').textContent=V.wifi.ssid;$('#wifiPass').textContent='🔑 '+V.wifi.pass;$('#copyBtn').textContent=t(T.copy);
  for(const k of ['feat','featLead','house','houseLead','explore','exploreLead','services','servicesLead','help','helpLead','issue','issueLead'])$('#t-'+k).textContent=t(T[k]);
+ $('#t-servicesLead').textContent=t(T.servicesLead)+(V.pay&&V.pay.length?': '+V.pay.map(k=>t(PAY[k])).join(' · ')+'.':'.');
  $('#t-checkout').textContent=t(T.checkoutT);$('#b-issue').textContent=t(T.issue);$('#t-powered').textContent=t(T.powered);$('#b-panel').textContent=t(T.panel);
  $('#rail').innerHTML=SVC.filter(s=>ART[s.id]).map(s=>`<button class="feat" data-svc="${s.id}" style="background:${s.bg}"><svg class="art" viewBox="0 0 150 150" aria-hidden="true">${ART[s.id]}</svg><h3>${esc(t(s.t))}</h3><div class="row"><div class="pr">${money(s.p)}<small>${perL(s)}</small></div><span class="go">${t(T.ask)} →</span></div></button>`).join('');
  renderDlv();
@@ -465,6 +470,7 @@ function svcSheet(id){
  ${cur.items?`<details class="acc" style="margin-top:10px" open><summary style="min-height:44px;font-size:15px">${t(T.incl)}</summary><ul class="items">${cur.items.map(x=>`<li>${esc(t(x))}</li>`).join('')}</ul></details>`:''}
  <label class="f"><span>${t(T.date)}</span><input type="date" id="fDate" value="${today}" min="${today}"></label>
  ${cur.per==='pp'?`<div class="f"><span>${t(T.people)}</span><div class="step"><button data-q="-1" aria-label="-">−</button><b id="fQty">${qty}</b><button data-q="1" aria-label="+">+</button></div></div>`:''}
+ ${V.pay&&V.pay.length>1?`<div class="f"><span>${t(T.payL)}</span><div class="chips" id="fPay">${V.pay.map((k,i)=>`<button type="button" data-pay="${k}" class="${i?'':'on'}">${esc(t(PAY[k]))}</button>`).join('')}</div></div>`:''}
  <label class="f"><span>${t(T.note)}</span><textarea id="fNote" rows="2"></textarea></label>
  <div class="tot"><span>${t(T.total)}</span><span id="fTot"></span></div>
  <a class="wa" id="fSend" href="#" target="_blank" rel="noopener">${t(T.send)}</a><p class="note">${t(T.waNote)}</p>`);
@@ -472,7 +478,8 @@ function svcSheet(id){
 }
 function upd(){
  if(!cur||!$('#fSend'))return;const tot=cur.p*qty;$('#fTot').textContent=money(tot);if($('#fQty'))$('#fQty').textContent=qty;
- lastMsg=`🛎️ ${V.name} — ${t(cur.t)}\n📅 ${$('#fDate').value}${cur.per==='pp'?`\n👥 ${qty}`:''}\n💶 ${money(tot)}${$('#fNote').value?`\n📝 ${$('#fNote').value}`:''}\n— ${V.guest}${lang!=='tr'?`\n\n🇹🇷 ${cur.t.tr}${cur.per==='pp'?` · ${qty} kişi`:''} · ${money(tot,'tr')}`:''}`;$('#fSend').href=wa(lastMsg);
+ const pk=($('#fPay .on')||{}).dataset?.pay||(V.pay&&V.pay.length===1?V.pay[0]:'');
+ lastMsg=`🛎️ ${V.name} — ${t(cur.t)}\n📅 ${$('#fDate').value}${cur.per==='pp'?`\n👥 ${qty}`:''}\n💶 ${money(tot)}${pk?` · 💳 ${t(PAY[pk])}`:''}${$('#fNote').value?`\n📝 ${$('#fNote').value}`:''}\n— ${V.guest}${lang!=='tr'?`\n\n🇹🇷 ${cur.t.tr}${cur.per==='pp'?` · ${qty} kişi`:''} · ${money(tot,'tr')}${pk?` · ${PAY[pk].tr}`:''}`:''}`;$('#fSend').href=wa(lastMsg);
  $('#fSend').dataset.tot=tot;
 }
 function issueSheet(){
@@ -513,6 +520,7 @@ document.addEventListener('click',e=>{
  if(d.view){if(d.view===view){window.scrollTo({top:0,behavior:'smooth'});return}const order=['home','explore','services','help'],dir=order.indexOf(d.view)>order.indexOf(view)?'fromR':'fromL';view=d.view;render();const el=$('#v-'+view);el.classList.remove('fromR','fromL');void el.offsetWidth;el.classList.add(dir);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}window.scrollTo({top:0});return}
  if(d.svc){svcSheet(d.svc);return}
  if(d.q){qty=Math.min(20,Math.max(1,qty+ +d.q));upd();return}
+ if(d.pay!==undefined){document.querySelectorAll('#fPay [data-pay]').forEach(x=>x.classList.toggle('on',x.dataset.pay===d.pay));upd();return}
  if(d.cat!==undefined){issueCat=+d.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('on',+x.dataset.cat===issueCat));updIssue();return}
  if(d.act==='close'){close();return}
  if(d.act==='issue'){issueSheet();return}

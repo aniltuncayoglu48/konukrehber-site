@@ -215,7 +215,15 @@ textarea{min-height:84px;resize:vertical}
       <div class="svc"><label class="hd"><input type="checkbox" name="h_arac" value="evet"><span>🚗 Araç kiralama</span></label>
         <div class="body"><label>Fiyat<input type="text" name="h_arac_fiyat" placeholder="€35"></label><label>Birim<select name="h_arac_birim"><option>gün başı</option></select></label><label>Komisyon / not<input type="text" name="h_arac_not"></label></div></div>
       <label class="f"><span>Başka hizmetler</span><textarea name="h_diger" placeholder="ör. özel şef akşam yemeği €30 kişi başı, masaj, bebek yatağı, bisiklet…"></textarea></label>
-      <label class="f"><span>Misafir ödemesi nasıl alınıyor?</span><select name="odeme"><option value="">Seçin</option><option>Yerinde nakit</option><option>Ev sahibine nakit/IBAN</option><option>Hizmet sağlayıcıya doğrudan</option><option>Karışık</option></select></label>
+      <label class="f"><span>Misafirden hangi ödeme yollarını kabul ediyorsunuz?</span></label>
+      <div class="seg">
+        <label><input type="checkbox" name="odeme" value="Nakit"><span>💵 Nakit</span></label>
+        <label><input type="checkbox" name="odeme" value="Kredi kartı (POS cihazı)"><span>💳 Kart (POS cihazı)</span></label>
+        <label><input type="checkbox" name="odeme" value="Havale / IBAN"><span>🏦 Havale / IBAN</span></label>
+        <label><input type="checkbox" name="odeme" value="Online ödeme linki"><span>🔗 Online ödeme linki</span></label>
+        <label><input type="checkbox" name="odeme" value="Hizmet sağlayıcıya doğrudan"><span>🤝 Hizmet sağlayıcıya doğrudan</span></label>
+      </div>
+      <p class="hint">Seçtikleriniz rehberde görünür; misafir talep gönderirken nasıl ödeyeceğini seçer (ör. “Kart (POS) ile ödeyeceğim”).</p>
     </fieldset>
 
     <fieldset data-sec>
@@ -264,7 +272,7 @@ textarea{min-height:84px;resize:vertical}
 
 <script>
 {
-const CONTACT={whatsapp:'',waLink:'https://wa.me/message/XFDZVAKDBDVYJ1'};
+const CONTACT={whatsapp:'905077011994',waLink:'https://wa.me/message/XFDZVAKDBDVYJ1'};
 const $=s=>document.querySelector(s),f=$('#f');
 let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
 /* service rows open when ticked */
@@ -305,7 +313,7 @@ uSync();prog();
 const LBL={tur:'Tür',isletme_adi:'İşletme',yetkili:'Yetkili',birim_sayisi:'Birim',whatsapp:'WhatsApp',eposta:'E-posta',instagram:'Instagram',konum_link:'Konum',adres:'Adres',yol_tarifi:'Yol tarifi',havalimani:'Havalimanı',otopark:'Otopark',giris:'Giriş',cikis:'Çıkış',anahtar:'Anahtar',kurallar:'Kurallar',kullanim:'Kullanım',cop_havuz:'Çöp/havuz',cikis_listesi:'Çıkış listesi',h_diger:'Diğer hizmetler',odeme:'Ödeme',plajlar:'Plajlar',restoranlar:'Restoranlar',market_pazar:'Market/pazar',sorun_kisi:'Sorun bildirimi',hastane:'Hastane',usta:'Usta',diller:'Diller',notlar:'Notlar'};
 const SV={transfer:'🚐 Transfer',tekne:'⛵ Tekne turu',market:'🛒 Market paketi',kahvalti:'🥐 Kahvaltı',temizlik:'🧺 Temizlik',gec_cikis:'🕑 Geç çıkış',arac:'🚗 Araç'};
 function summary(){
- const fd=new FormData(f),out=['📋 KONUK — İŞLETME BİLGİLERİ',''],multi={};
+ const fd=new FormData(f),out=['📋 KONUK REHBER — İŞLETME BİLGİLERİ',''],multi={};
  for(const [k,v] of fd){if(!v||k==='form-name'||k==='bot-field'||k==='kvkk'||k.startsWith('h_')&&k!=='h_diger')continue;(multi[k]=multi[k]||[]).push(v)}
  for(const k in LBL)if(multi[k])out.push(`${LBL[k]}: ${multi[k].join(', ')}`);
  if(fd.get('birimler'))out.push('','EVLER / BİRİMLER:',fd.get('birimler'));
