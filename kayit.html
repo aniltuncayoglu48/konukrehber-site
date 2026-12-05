@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4f6c">
+<title>Konuk · İşletme bilgi formu</title>
+<link rel="canonical" href="https://www.konukrehber.com/kayit.html">
+<meta name="description" content="Villa ve bungalovlar için dijital misafir rehberi. Bilgilerinizi gönderin, rehberinizi 24 saatte hazırlayalım.">
+<meta property="og:title" content="Konuk Rehber · Misafir rehberinizi hazırlayalım">
+<meta property="og:description" content="10 dakikalık formu doldurun; TR/EN/DE misafir rehberiniz ve QR kartınız 24 saatte hazır.">
+<meta property="og:image" content="https://www.konukrehber.com/ig/a1.jpg">
+<meta property="og:url" content="https://www.konukrehber.com/kayit.html">
+<meta property="og:type" content="website">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+/* Same voice as the guest guide: a warm host. This is the welcome form for property owners. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f3ec,#0b161d);--card:light-dark(#fff,#12232c);--ink:light-dark(#0f2530,#eaf2f4);--mute:light-dark(#5b6d75,#9db2ba);--line:light-dark(#e8e1d5,#20353f);--sea:#0b4f6c;--tq:#12a5a5;--tq2:light-dark(#0e8a8a,#4fd1cf);--pink:#d6336c;--sand:light-dark(#f0e7d8,#1a2c35)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+input,textarea,select,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px;border-radius:10px}
+h1,h2{font-family:Sora,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 120px}
+.top{display:flex;align-items:center;gap:10px;padding:16px 0;font:700 15px Sora}
+.top i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--tq),var(--sea));display:grid;place-items:center;color:#fff;font-style:normal}
+.hero{background:linear-gradient(135deg,var(--sea),#0e7d8f 60%,var(--tq));color:#fff;border-radius:26px;padding:26px 22px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,7vw,34px)}
+.hero p{margin:8px 0 0;opacity:.92;max-width:44ch}
+.hero .steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero .steps span{background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.prog{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:12px 0 10px;margin-top:6px}
+.prog .bar{height:8px;border-radius:9px;background:var(--sand);overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tq),var(--sea));transition:width .3s}
+.prog small{display:block;color:var(--mute);font-size:13px;font-weight:600;margin-top:4px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:18px;margin:14px 0 0}
+legend{font:700 18px Sora;padding:0 6px;display:flex;align-items:center;gap:8px}
+legend b{width:28px;height:28px;border-radius:50%;background:var(--sand);display:inline-grid;place-items:center;font-size:14px}
+.hint{color:var(--mute);font-size:14px;margin:2px 0 6px}
+label.f{display:block;margin-top:12px}
+label.f>span{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+label.f>span em{font-style:normal;color:var(--pink)}
+input[type=text],input[type=tel],input[type=email],input[type=url],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;font-size:16px;min-height:46px}
+textarea{min-height:84px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:420px){.g3{grid-template-columns:1fr 1fr}}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:inline-block;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px;min-height:42px;cursor:pointer}
+.seg input:checked+span{background:var(--sea);border-color:var(--sea);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--tq);outline-offset:2px}
+.svc{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;background:var(--bg)}
+.svc .hd{display:flex;align-items:center;gap:10px;font-weight:700}
+.svc .hd input{width:22px;height:22px;accent-color:var(--tq);flex:none}
+.svc .hd small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.svc .body{display:none;margin-top:8px}
+.svc.on{border-color:var(--tq)}.svc.on .body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.svc .body label{font-size:13px;font-weight:600;color:var(--mute)}
+.svc .body input,.svc .body select{margin-top:3px}
+@media(max-width:420px){.svc.on .body{grid-template-columns:1fr 1fr}}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px}
+.check input{width:22px;height:22px;accent-color:var(--tq);flex:none;margin-top:1px}
+.send{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:6}
+.send div{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.send small{color:var(--mute);font-size:13px;flex:1}
+.btn{border:0;border-radius:14px;padding:13px 20px;font-weight:800;background:var(--pink);color:#fff;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sea{background:var(--sea)}.btn.wa{background:#1fa855}.btn.ghost{background:var(--sand);color:var(--ink)}
+.done{display:none;text-align:center;padding:30px 10px}
+.done .ok{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--tq),var(--sea));color:#fff;display:grid;place-items:center;font-size:34px;margin:0 auto 12px}
+.done pre{text-align:left;white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:260px;overflow:auto}
+.done .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.err{color:var(--pink);font-size:14px;font-weight:600;margin-top:8px;display:none}
+.hidden{display:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none}.toast.on{opacity:1}
+</style>
+<script src="/ka.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <a class="top" href="index.html" style="text-decoration:none;color:inherit"><i>K</i>Konuk Rehber</a>
+  <section class="hero">
+    <h1>Misafir rehberinizi birlikte hazırlayalım</h1>
+    <p>Bu formu bir kez doldurun. Misafirlerinizin telefonda açacağı TR/EN/DE rehberi ve buzdolabına asacağınız QR kartı biz hazırlayalım.</p>
+    <div class="steps"><span>⏱️ ~10 dakika</span><span>📱 Uygulama gerekmez</span><span>✏️ Sonra her şey değiştirilebilir</span></div>
+  </section>
+
+  <div class="prog" aria-live="polite"><div class="bar"><i id="bar"></i></div><small id="progTxt">0 / 8 bölüm</small></div>
+
+  <form id="f" name="konuk-kayit" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/">
+    <input type="hidden" name="form-name" value="konuk-kayit">
+    <p class="hidden"><label>Boş bırakın <input name="bot-field"></label></p>
+
+    <fieldset data-sec>
+      <legend><b>1</b>İşletme ve iletişim</legend>
+      <label class="f"><span>İşletme türü <em>*</em></span></label>
+      <div class="seg" role="radiogroup" aria-label="İşletme türü">
+        <label><input type="radio" name="tur" value="Villa" required><span>Villa</span></label>
+        <label><input type="radio" name="tur" value="Bungalov tesisi"><span>Bungalov tesisi</span></label>
+        <label><input type="radio" name="tur" value="Apart / pansiyon"><span>Apart / pansiyon</span></label>
+        <label><input type="radio" name="tur" value="Kiralama ajansı"><span>Kiralama ajansı</span></label>
+      </div>
+      <label class="f"><span>İşletme / villa adı <em>*</em></span><input type="text" name="isletme_adi" required placeholder="ör. Villa The Moon"></label>
+      <div class="g2">
+        <label class="f"><span>Yetkili adı soyadı <em>*</em></span><input type="text" name="yetkili" required autocomplete="name"></label>
+        <label class="f"><span>Kaç ev / birim?</span><input type="number" name="birim_sayisi" min="1" value="1" inputmode="numeric"></label>
+      </div>
+      <div class="g2">
+        <label class="f"><span>WhatsApp numarası <em>*</em></span><input type="tel" name="whatsapp" required placeholder="+90 5xx xxx xx xx" autocomplete="tel"></label>
+        <label class="f"><span>E-posta</span><input type="email" name="eposta" autocomplete="email"></label>
+      </div>
+      <label class="f"><span>Instagram / web sitesi</span><input type="text" name="instagram" placeholder="@kullaniciadi veya link"></label>
+      <p class="hint">Misafir talepleri bu WhatsApp numarasına hazır mesaj olarak düşer.</p>
+    </fieldset>
+
+    <fieldset data-sec>
+      <legend><b>2</b>Konum ve ulaşım</legend>
+      <label class="f"><span>Google Haritalar linki <em>*</em></span><input type="text" name="konum_link" required placeholder="Haritalar'da konumu paylaş → linki kopyala"></label>
+      <label class="f"><span>Açık adres / site adı</span><input type="text" name="adres" placeholder="ör. Eska İncebel Tatil Sitesi, Ege Mah., Dalaman"></label>
+      <label class="f"><span>Yol tarifi notu</span><textarea name="yol_tarifi" placeholder="ör. Site girişinde güvenliğe villa adını söyleyin, ikinci sokaktan sağa…"></textarea></label>
+      <div class="g2">
+        <label class="f"><span>Havalimanına mesafe</span><input type="text" name="havalimani" placeholder="ör. 5 dk"></label>
+        <label class="f"><span>Otopark</span><select name="otopark"><option value="">Seçin</option><option>Özel otopark</option><option>Site otoparkı</option><option>Sokak</option><option>Yok</option></select></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-sec>
+      <legend><b>3</b>Ev bilgileri</legend>
+      <div class="g3">
+        <label class="f"><span>Yatak odası</span><input type="number" name="yatak_odasi" min="0" inputmode="numeric"></label>
+        <label class="f"><span>Banyo</span><input type="number" name="banyo" min="0" inputmode="numeric"></label>
+        <label class="f"><span>Kapasite (kişi)</span><input type="number" name="kapasite" min="1" inputmode="numeric"></label>
+      </div>
+      <div class="g2">
+        <label class="f"><span>Havuz</span><select name="havuz"><option value="">Seçin</option><option>Özel havuz</option><option>Ortak (site) havuzu</option><option>Yok</option></select></label>
+        <label class="f"><span>Büyüklük (m²)</span><input type="number" name="m2" min="0" inputmode="numeric"></label>
+      </div>
+      <label class="f"><span>Öne çıkanlar</span><input type="text" name="one_cikan" placeholder="ör. göl ve deniz manzarası, bahçe, mangal, plaja 15 dk yürüme"></label>
+      <div class="g2">
+        <label class="f"><span>Giriş saati</span><input type="time" name="giris" value="16:00"></label>
+        <label class="f"><span>Çıkış saati</span><input type="time" name="cikis" value="10:00"></label>
+      </div>
+      <label class="f"><span>Anahtar teslimi</span></label>
+      <div class="seg">
+        <label><input type="radio" name="anahtar" value="Kişi teslim eder"><span>Kişi teslim eder</span></label>
+        <label><input type="radio" name="anahtar" value="Anahtar kutusu"><span>Anahtar kutusu</span></label>
+        <label><input type="radio" name="anahtar" value="Şifreli kilit"><span>Şifreli kilit</span></label>
+        <label><input type="radio" name="anahtar" value="Resepsiyon"><span>Resepsiyon</span></label>
+      </div>
+      <div class="g2">
+        <label class="f"><span>Wi-Fi ağ adı</span><input type="text" name="wifi_ad" autocomplete="off"></label>
+        <label class="f"><span>Wi-Fi şifresi</span><input type="text" name="wifi_sifre" autocomplete="off"></label>
+      </div>
+      <p class="hint">Wi-Fi şifresi yalnızca misafir rehberinde ve QR kartında görünür. İsterseniz bu alanı boş bırakıp şifreyi WhatsApp'tan iletebilirsiniz.</p>
+    </fieldset>
+
+    <fieldset data-sec>
+      <legend><b>4</b>Ev kuralları ve kullanım</legend>
+      <p class="hint">Hazır kuralları seçin, eviniz için özel notları altına yazın.</p>
+      <div class="seg">
+        <label><input type="checkbox" name="kurallar" value="Sigara içeride yasak"><span>🚭 İçeride sigara yok</span></label>
+        <label><input type="checkbox" name="kurallar" value="Evcil hayvan yok"><span>🐾 Evcil hayvan yok</span></label>
+        <label><input type="checkbox" name="kurallar" value="Evcil hayvan kabul"><span>🐶 Evcil hayvan kabul</span></label>
+        <label><input type="checkbox" name="kurallar" value="Parti yok"><span>🎉 Parti yok</span></label>
+        <label><input type="checkbox" name="kurallar" value="Sessiz saatler 23:00-08:00"><span>🌙 Sessiz saatler 23–08</span></label>
+        <label><input type="checkbox" name="kurallar" value="Havuzda cam eşya yok"><span>🥂 Havuz başında cam yok</span></label>
+      </div>
+      <label class="f"><span>Klima, sıcak su, çamaşır makinesi vb. nasıl kullanılır?</span><textarea name="kullanim" placeholder="ör. Klima kumandaları çekmecede; sıcak su için banyodaki şofbeni açın…"></textarea></label>
+      <label class="f"><span>Çöp, havuz bakımı, mangal</span><textarea name="cop_havuz" placeholder="ör. Çöp konteyneri site girişinde; havuz bakımı salı ve cuma sabahı…"></textarea></label>
+      <label class="f"><span>Çıkışta misafirden ricalarınız</span><textarea name="cikis_listesi" placeholder="ör. Bulaşıkları makineye koyun, klimaları kapatın, anahtarı kutuya bırakın"></textarea></label>
+    </fieldset>
+
+    <fieldset data-sec>
+      <legend><b>5</b>Hizmetler ve fiyatlar</legend>
+      <p class="hint">Sunduklarınızı işaretleyin ve misafirin ödeyeceği fiyatı yazın. Sizin anlaştığınız fiyat ile komisyonunuzu ayrıca not edebilirsiniz; bu not misafire gösterilmez.</p>
+      <div class="svc"><label class="hd"><input type="checkbox" name="h_transfer" value="evet"><span>🚐 Havalimanı transferi<small>Havalimanı ↔ ev</small></span></label>
+        <div class="body"><label>Fiyat<input type="text" name="h_transfer_fiyat" placeholder="€25"></label><label>Birim<select name="h_transfer_birim"><option>tek yön</option><option>gidiş-dönüş</option><option>araç başı</option></select></label><label>Kim sağlıyor?<select name="h_transfer_kim"><option>Kendim</option><option>Anlaşmalı firma</option></select></label></div></div>
+      <div class="svc"><label class="hd"><input type="checkbox" name="h_tekne" value="evet"><span>⛵ Tekne turu<small>12 Adalar, Dalyan, özel tekne…</small></span></label>
+        <div class="body"><label>Fiyat<input type="text" name="h_tekne_fiyat" placeholder="€66"></label><label>Birim<select name="h_tekne_birim"><option>kişi başı</option><option>tekne başı</option></select></label><label>Komisyon / not<input type="text" name="h_tekne_not" placeholder="%10"></label></div></div>
+      <div class="svc"><label class="hd"><input type="checkbox" name="h_market" value="evet"><span>🛒 Varış market paketi<small>Siz gelmeden buzdolabı dolu</small></span></label>
+        <div class="body"><label>Fiyat<input type="text" name="h_market_fiyat" placeholder="€49"></label><label>Birim<select name="h_market_birim"><option>paket</option><option>kişi başı</option></select></label><label>Komisyon / not<input type="text" name="h_market_not" placeholder="%15"></label></div></div>
+      <div class="svc"><label class="hd"><input type="checkbox" name="h_kahvalti" value="evet"><span>🥐 Kahvaltı eve servis<small>Köy kahvaltısı, gözleme…</small></span></label>
+        <div class="body"><label>Fiyat<input type="text" name="h_kahvalti_fiyat" placeholder="€15"></label><label>Birim<select name="h_kahvalti_birim"><option>kişi başı</option><option>paket</option></select></label><label>Komisyon / not<input type="text" name="h_kahvalti_not"></label></div></div>
+      <div class="svc"><label class="hd"><input type="checkbox" name="h_temizlik" value="evet"><span>🧺 Ara temizlik / havlu değişimi</span></label>
+        <div class="body"><label>Fiyat<input type="text" name="h_temizlik_fiyat" placeholder="€40"></label><label>Birim<select name="h_temizlik_birim"><option>tek sefer</option><option>gün başı</option></select></label><label>Kim sağlıyor?<select name="h_temizlik_kim"><option>Kendim</option><option>Anlaşmalı kişi</option></select></label></div></div>
+      <div class="svc"><label class="hd"><input type="checkbox" name="h_gec_cikis" value="evet"><span>🕑 Geç çıkış</span></label>
+        <div class="body"><label>Fiyat<input type="text" name="h_gec_cikis_fiyat" placeholder="€40"></label><label>Saate kadar<input type="time" name="h_gec_cikis_saat" value="14:00"></label><label>Not<input type="text" name="h_gec_cikis_not" placeholder="uygunluğa bağlı"></label></div></div>
+      <div class="svc"><label class="hd"><input type="checkbox" name="h_arac" value="evet"><span>🚗 Araç kiralama</span></label>
+        <div class="body"><label>Fiyat<input type="text" name="h_arac_fiyat" placeholder="€35"></label><label>Birim<select name="h_arac_birim"><option>gün başı</option></select></label><label>Komisyon / not<input type="text" name="h_arac_not"></label></div></div>
+      <label class="f"><span>Başka hizmetler</span><textarea name="h_diger" placeholder="ör. özel şef akşam yemeği €30 kişi başı, masaj, bebek yatağı, bisiklet…"></textarea></label>
+      <label class="f"><span>Misafir ödemesi nasıl alınıyor?</span><select name="odeme"><option value="">Seçin</option><option>Yerinde nakit</option><option>Ev sahibine nakit/IBAN</option><option>Hizmet sağlayıcıya doğrudan</option><option>Karışık</option></select></label>
+    </fieldset>
+
+    <fieldset data-sec>
+      <legend><b>6</b>Sizin önerileriniz</legend>
+      <p class="hint">Misafirlerinize gerçekten tavsiye ettiğiniz yerler rehberin en çok okunan bölümü olur.</p>
+      <label class="f"><span>Favori plajlar</span><textarea name="plajlar" placeholder="ör. Kayacık (yürüme), Sarıgerme (çocuklu aileler için)…"></textarea></label>
+      <label class="f"><span>Restoran ve kafeler</span><textarea name="restoranlar" placeholder="ör. Göcek'te balık için…, Dalyan'da akşam yemeği için…"></textarea></label>
+      <label class="f"><span>Market, pazar, eczane</span><textarea name="market_pazar" placeholder="ör. En yakın market…, Dalaman pazarı cumartesi…"></textarea></label>
+    </fieldset>
+
+    <fieldset data-sec>
+      <legend><b>7</b>Acil durum ve sorun bildirimi</legend>
+      <label class="f"><span>Sorun bildirimleri kime gitsin?</span><input type="text" name="sorun_kisi" placeholder="Aynı WhatsApp numarası ya da teknik sorumlu adı + numarası"></label>
+      <label class="f"><span>En yakın hastane / sağlık ocağı</span><input type="text" name="hastane" placeholder="ör. Dalaman Devlet Hastanesi, ~12 dk"></label>
+      <label class="f"><span>Elektrik / su / havuz için usta (isteğe bağlı)</span><input type="text" name="usta"></label>
+    </fieldset>
+
+    <fieldset data-sec>
+      <legend><b>8</b>Dil ve son adım</legend>
+      <label class="f"><span>Misafirleriniz çoğunlukla hangi dilleri konuşuyor?</span></label>
+      <div class="seg">
+        <label><input type="checkbox" name="diller" value="Türkçe" checked><span>Türkçe</span></label>
+        <label><input type="checkbox" name="diller" value="İngilizce" checked><span>İngilizce</span></label>
+        <label><input type="checkbox" name="diller" value="Almanca" checked><span>Almanca</span></label>
+        <label><input type="checkbox" name="diller" value="Rusça"><span>Rusça</span></label>
+        <label><input type="checkbox" name="diller" value="Arapça"><span>Arapça</span></label>
+      </div>
+      <label class="f"><span>Eklemek istedikleriniz</span><textarea name="notlar" placeholder="Sormamızı istediğiniz bir şey, özel bir istek…"></textarea></label>
+      <p class="hint">📸 Fotoğrafları (dış görünüş, havuz, salon, yatak odaları, manzara) formdan sonra WhatsApp'tan göndermeniz yeterli.</p>
+      <label class="check"><input type="checkbox" name="kvkk" value="onay" required><span>Paylaştığım bilgilerin misafir rehberimi hazırlamak amacıyla işlenmesini ve misafirlerime gösterilmesini kabul ediyorum (<a href="kvkk.html" target="_blank" style="color:inherit">KVKK aydınlatma metni</a>). <em style="color:var(--pink);font-style:normal">*</em></span></label>
+      <p class="err" id="err">Lütfen yıldızlı (*) alanları doldurun.</p>
+    </fieldset>
+  </form>
+
+  <section class="done" id="done" aria-live="polite">
+    <div class="ok">✓</div>
+    <h2>Teşekkürler, bilgileriniz elimizde!</h2>
+    <p class="hint" id="doneTxt">Rehberinizin ilk taslağını 24 saat içinde WhatsApp'tan gönderiyoruz.</p>
+    <pre id="sum"></pre>
+    <div class="row"><button class="btn ghost" id="copy" type="button">📋 Özeti kopyala</button><a class="btn wa" id="waBtn" target="_blank" rel="noopener">WhatsApp'tan gönder</a></div>
+  </section>
+</div>
+
+<div class="send" id="sendBar"><div><small id="sendTxt">Bilgilerinizi sonra her zaman değiştirebilirsiniz.</small><button class="btn" form="f" type="submit">Gönder</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CONTACT={whatsapp:'',waLink:'https://wa.me/message/XFDZVAKDBDVYJ1'};
+const $=s=>document.querySelector(s),f=$('#f');
+let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
+/* service rows open when ticked */
+f.querySelectorAll('.svc .hd input').forEach(c=>c.addEventListener('change',()=>c.closest('.svc').classList.toggle('on',c.checked)));
+/* progress: a section counts once any field in it has a value */
+const secs=[...f.querySelectorAll('[data-sec]')];
+function prog(){const n=secs.filter(s=>[...s.querySelectorAll('input,textarea,select')].some(i=>i.type==='checkbox'||i.type==='radio'?(i.checked&&!i.defaultChecked):(i.value&&i.value!==i.defaultValue))).length;
+ $('#bar').style.width=(n/secs.length*100)+'%';$('#progTxt').textContent=`${n} / ${secs.length} bölüm`}
+f.addEventListener('input',prog);f.addEventListener('change',prog);
+/* draft survives a refresh on the published site */
+const KEY='konuk_kayit_taslak';
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)for(const [k,v] of d){const els=f.querySelectorAll(`[name="${CSS.escape(k)}"]`);els.forEach(el=>{if(el.type==='checkbox'||el.type==='radio'){if(el.value===v)el.checked=true}else el.value=v})};f.querySelectorAll('.svc .hd input').forEach(c=>c.closest('.svc').classList.toggle('on',c.checked));
+ const kept=JSON.parse(localStorage.getItem(KEY)||'[]');if(kept.length)f.querySelectorAll('[name=diller]').forEach(c=>c.checked=kept.some(([k,v])=>k==='diller'&&v===c.value))}catch(e){}
+f.addEventListener('input',()=>{try{localStorage.setItem(KEY,JSON.stringify([...new FormData(f)].filter(([k])=>k!=='bot-field'&&k!=='form-name')))}catch(e){}});
+prog();
+
+const LBL={tur:'Tür',isletme_adi:'İşletme',yetkili:'Yetkili',birim_sayisi:'Birim',whatsapp:'WhatsApp',eposta:'E-posta',instagram:'Instagram',konum_link:'Konum',adres:'Adres',yol_tarifi:'Yol tarifi',havalimani:'Havalimanı',otopark:'Otopark',yatak_odasi:'Yatak odası',banyo:'Banyo',kapasite:'Kapasite',havuz:'Havuz',m2:'m²',one_cikan:'Öne çıkanlar',giris:'Giriş',cikis:'Çıkış',anahtar:'Anahtar',wifi_ad:'Wi-Fi',wifi_sifre:'Wi-Fi şifre',kurallar:'Kurallar',kullanim:'Kullanım',cop_havuz:'Çöp/havuz',cikis_listesi:'Çıkış listesi',h_diger:'Diğer hizmetler',odeme:'Ödeme',plajlar:'Plajlar',restoranlar:'Restoranlar',market_pazar:'Market/pazar',sorun_kisi:'Sorun bildirimi',hastane:'Hastane',usta:'Usta',diller:'Diller',notlar:'Notlar'};
+const SV={transfer:'🚐 Transfer',tekne:'⛵ Tekne turu',market:'🛒 Market paketi',kahvalti:'🥐 Kahvaltı',temizlik:'🧺 Temizlik',gec_cikis:'🕑 Geç çıkış',arac:'🚗 Araç'};
+function summary(){
+ const fd=new FormData(f),out=['📋 KONUK — İŞLETME BİLGİLERİ',''],multi={};
+ for(const [k,v] of fd){if(!v||k==='form-name'||k==='bot-field'||k==='kvkk'||k.startsWith('h_')&&k!=='h_diger')continue;(multi[k]=multi[k]||[]).push(v)}
+ for(const k in LBL)if(multi[k])out.push(`${LBL[k]}: ${multi[k].join(', ')}`);
+ const sv=Object.keys(SV).filter(k=>fd.get('h_'+k)==='evet');
+ if(sv.length){out.push('','HİZMETLER:');for(const k of sv)out.push(`${SV[k]}: ${[fd.get(`h_${k}_fiyat`),fd.get(`h_${k}_birim`)||fd.get(`h_${k}_saat`),fd.get(`h_${k}_kim`),fd.get(`h_${k}_not`)].filter(Boolean).join(' · ')}`)}
+ return out.join('\n');
+}
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!f.checkValidity()){$('#err').style.display='block';const bad=f.querySelector(':invalid');bad&&bad.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>bad&&bad.focus({preventScroll:true}),400);return}
+ $('#err').style.display='none';
+ const text=summary();let saved=false;
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});saved=r.ok;if(saved&&window.krTrack)krTrack('signup_complete')}catch(err){}
+ $('#sum').textContent=text;
+ $('#waBtn').href=CONTACT.whatsapp?`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`:CONTACT.waLink;
+ $('#doneTxt').textContent=saved?'Bilgileriniz kaydedildi. Rehberinizin ilk taslağını 24 saat içinde WhatsApp’tan gönderiyoruz. Fotoğrafları da WhatsApp’tan iletebilirsiniz.':'Son bir adım: özeti WhatsApp’tan gönderin, rehberinizi 24 saat içinde hazırlayalım.';
+ f.style.display='none';$('#sendBar').style.display='none';document.querySelector('.prog').style.display='none';$('#done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
+ if(saved){try{localStorage.removeItem(KEY)}catch(e){}}
+});
+const copy=()=>{const t=$('#sum').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Özet kopyalandı'),()=>toast('Kopyalanamadı; metni seçip kopyalayın'))};
+$('#copy').addEventListener('click',copy);
+$('#waBtn').addEventListener('click',()=>{if(!CONTACT.whatsapp){copy();toast('Özet kopyalandı — açılan sohbete yapıştırın')}});
+}
+</script>
+</body>
+</html>

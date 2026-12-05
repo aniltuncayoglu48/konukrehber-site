@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4f6c">
+<title>Villa The Moon · Misafir Rehberi</title>
+<link rel="canonical" href="https://www.konukrehber.com/villathemoon">
+<meta name="description" content="Villa The Moon, Dalaman: Wi-Fi, yol tarifi, plajlar, restoranlar ve hizmetler tek sayfada. TR · EN · DE">
+<meta property="og:title" content="Villa The Moon · Misafir Rehberi">
+<meta property="og:description" content="Wi-Fi, yol tarifi, plajlar, restoranlar, transfer ve tekne turu. Uygulama indirmeden, TR · EN · DE.">
+<meta property="og:image" content="https://www.konukrehber.com/villa.jpg">
+<meta property="og:url" content="https://www.konukrehber.com/villathemoon">
+<meta property="og:type" content="website">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+/* VOICE: a warm host who thought of everything; calm, sunny, never fussy
+   IDEA: the welcome folder on the kitchen table, turned into a living phone app
+   PICTURE: an illustrated Aegean evening over the villa and pool, with a floating stay card
+   COLOUR and TYPE: deep Aegean blue, turquoise water, bougainvillea pink, warm sand; Sora titles, Figtree text
+   LAYOUT: one phone column; hero, quick actions, swipe cards, sections; app-style bottom bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f3ec,#0b161d);--card:light-dark(#ffffff,#12232c);--ink:light-dark(#0f2530,#eaf2f4);--mute:light-dark(#5b6d75,#9db2ba);
+--line:light-dark(#e8e1d5,#20353f);--sea:#0b4f6c;--tq:#12a5a5;--tq2:light-dark(#0e8a8a,#4fd1cf);--pink:#d6336c;--sand:light-dark(#f0e7d8,#1a2c35);--gold:#f2b544}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px;border-radius:10px}
+h1,h2,h3{font-family:Sora,Figtree,sans-serif;margin:0;line-height:1.12;text-wrap:balance}
+.app{max-width:560px;margin:0 auto;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:9px;font:700 15px Sora,sans-serif}
+.brand i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--tq),var(--sea));display:grid;place-items:center;color:#fff;font-style:normal}
+.langs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:700;min-height:34px;color:var(--mute)}
+.langs button.on{background:var(--sea);color:#fff}
+/* hero */
+.hero{position:relative;margin:2px 12px 0;border-radius:28px;overflow:hidden;height:360px;box-shadow:0 18px 40px -22px rgba(11,79,108,.6)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.shine{animation:shine 6s ease-in-out infinite}
+@keyframes shine{50%{opacity:.25;transform:translateX(14px)}}
+.photos{position:absolute;inset:0}.photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 16s ease-in-out infinite}
+.photos img:nth-child(1){object-position:55% 40%}
+.photos img:nth-child(2){object-position:30% 50%;animation:kb 16s ease-in-out infinite,xf 16s ease-in-out infinite}
+@keyframes kb{0%,100%{transform:scale(1.02)}50%{transform:scale(1.1)}}
+@keyframes xf{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.hero .txt{position:absolute;inset:auto 0 0 0;padding:20px;color:#fff;background:linear-gradient(180deg,transparent,rgba(4,30,42,.82) 55%)}
+.hero .hi{font-size:14px;font-weight:600;opacity:.95}
+.hero h1{font-size:clamp(34px,9vw,44px);margin:2px 0 4px;letter-spacing:-.5px}
+.hero .sub{font-size:14px;opacity:.92}
+.stay{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px}
+.pill{background:rgba(255,255,255,.88);color:#0f2530;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;backdrop-filter:blur(6px);white-space:nowrap}
+.pill.hide{display:none}
+.sample{font-size:12px;color:var(--mute);text-align:center;margin:8px 16px 0}
+/* quick actions */
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px 12px 2px}
+.act{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;padding:4px 0;min-height:44px}
+.act span{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 16px -12px rgba(0,0,0,.4);transition:transform .15s}
+.act:active span{transform:scale(.94)}
+.act svg{width:24px;height:24px}
+.wifi{margin:12px 12px 0;background:linear-gradient(120deg,var(--sea),#0e6d8a);color:#fff;border-radius:20px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wifi small{display:block;opacity:.8;font-size:12px;font-weight:600}
+.wifi b{font:700 15px Sora,sans-serif;word-break:break-all}
+.wifi button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;min-height:44px;white-space:nowrap}
+/* sections */
+.sec{padding:26px 16px 4px}
+.sec>h2{font-size:24px;letter-spacing:-.3px}
+.sec>p.lead{color:var(--mute);margin:4px 0 14px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 8px;margin:0 -16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.feat{flex:0 0 78%;scroll-snap-align:start;border-radius:22px;padding:16px;color:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:0;text-align:left}
+.feat svg.art{position:absolute;right:-10px;top:-6px;width:150px;height:150px;opacity:.95}
+.feat h3{font-size:19px;max-width:70%}
+.feat .row{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;position:relative}
+.feat .pr{font:800 22px Sora,sans-serif}.feat .pr small{display:block;font:600 12px Figtree;opacity:.85}
+.feat .go{background:#fff;color:#0f2530;border-radius:12px;padding:9px 14px;font-weight:800;font-size:14px}
+.list{display:flex;flex-direction:column;gap:10px}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+details.acc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;font:600 16px Sora,sans-serif;cursor:pointer;min-height:56px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .em{width:36px;height:36px;border-radius:12px;background:var(--sand);display:grid;place-items:center;font-size:18px;flex:none}
+details.acc summary::after{content:'';margin-left:auto;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+details.acc[open] summary::after{transform:rotate(-135deg)}
+details.acc p{margin:0;padding:0 16px 16px 64px;color:var(--mute);font-size:15px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--sand);color:var(--ink);margin-top:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.item h3{font-size:16px}.item p{margin:6px 0 0;color:var(--mute);font-size:15px}
+/* map */
+.map{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;aspect-ratio:4/3;margin-bottom:12px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.place{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;border-left-width:1px}
+.pin{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;flex:none;margin-top:2px}
+.pin b{transform:rotate(45deg);color:#fff;font:800 14px Sora}
+.place,.rest{text-decoration:none;color:inherit}.maplink{display:inline-flex;align-items:center;gap:4px;margin:8px 0 0 8px;font-size:13px;font-weight:700;color:var(--tq2)}
+.rest{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}.rest .ri{width:40px;height:40px;border-radius:12px;background:var(--sand);display:grid;place-items:center;font-size:20px}.rest h3{font-size:16px;margin-top:4px}.rest small{color:var(--mute);font-weight:600;font-size:13px}.rest p{margin:6px 0 0;color:var(--mute);font-size:14.5px}.rest .maplink{margin-left:0}.badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.2px;padding:3px 8px;border-radius:999px;background:linear-gradient(90deg,#fde3ec,#fff1d6);color:#8a1f45}
+.place h3{font-size:16px}.place p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.drive{font:700 13px Figtree;color:var(--tq2);white-space:nowrap}
+/* services */
+.svc{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.svc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
+.svc .ic svg{width:28px;height:28px}
+.svc h3{font-size:15.5px}.svc p{margin:3px 0 0;color:var(--mute);font-size:13.5px}
+.svc .price{font:800 17px Sora;text-align:right;white-space:nowrap}.svc .price small{display:block;font:500 12px Figtree;color:var(--mute)}
+.svc button{grid-column:1/-1;border:0;background:var(--sand);color:var(--ink);border-radius:12px;padding:11px;font-weight:700;min-height:44px}
+.btn{border:0;background:var(--sea);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;min-height:48px}
+.btn.pink{background:var(--pink)}.btn.wide{width:100%}
+.check label{display:flex;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.check label:last-child{border:0}
+.check input{width:22px;height:22px;accent-color:var(--tq);flex:none}
+.prog{height:8px;border-radius:9px;background:var(--sand);overflow:hidden;margin:10px 0 4px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--tq),var(--sea));transition:width .3s}
+.qrcta{display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,#fbe3ec,#fff4e0);color:#3a1a26;border-radius:20px;padding:16px;border:0;width:100%;text-align:left}
+.qrcta svg{width:48px;height:48px;flex:none}
+.qrcta b{font:700 16px Sora}.qrcta small{display:block;font-size:13px;opacity:.8}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;padding:0 16px;display:flex;justify-content:center;pointer-events:none}
+.nav div{pointer-events:auto;position:relative;display:grid;grid-template-columns:repeat(4,1fr);width:min(400px,100%);transition:width .3s cubic-bezier(.2,.8,.2,1);background:#0b4f6c;border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:6px;box-shadow:0 18px 38px -12px rgba(4,30,42,.65),0 0 0 4px color-mix(in srgb,var(--bg) 70%,transparent)}
+.nav .ind{position:absolute;top:6px;left:6px;height:calc(100% - 12px);border-radius:20px;background:#fff;transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s;z-index:0;box-shadow:0 4px 12px -4px rgba(0,0,0,.35)}
+.nav button{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:50px;border-radius:20px;color:rgba(255,255,255,.78);font-size:11.5px;font-weight:800;letter-spacing:.1px;transition:color .25s,height .3s}
+.nav button span{transition:opacity .2s;white-space:nowrap}
+.nav.mini div{width:min(232px,64%)}
+.nav.mini button{height:40px}
+.nav.mini button span{display:none}
+.navfade{position:fixed;left:0;right:0;bottom:0;height:calc(130px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg) 92%,transparent) 55%);pointer-events:none;z-index:29;transition:opacity .3s}
+.mini~.navfade,.navfade.mini{opacity:.55}
+.nav button.on{color:#0b4f6c}
+.nav button:active{transform:scale(.95)}
+.nav svg{width:22px;height:22px;flex:none}
+.brand{min-width:0}.brand>span#topName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sec-chip{flex:none;font:700 11px Figtree;background:var(--sea);color:#fff;border-radius:999px;padding:3px 9px;margin-left:6px;opacity:0;transition:opacity .25s}
+.sec-chip.on{opacity:1}
+.view.on.fromR{animation:inR .32s cubic-bezier(.2,.8,.2,1)}.view.on.fromL{animation:inL .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes inR{from{opacity:0;transform:translateX(28px)}}@keyframes inL{from{opacity:0;transform:translateX(-28px)}}
+.dlv-addr{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.dlv-addr small{display:block;color:var(--mute);font-weight:700;font-size:12px}.dlv-addr b{display:block;font:700 15px Sora;margin:3px 0}.dlv-addr span{display:block;color:var(--mute);font-size:13px}
+.dlv-addr button{flex:none;border:0;background:var(--sea);color:#fff;border-radius:12px;padding:10px 12px;font-weight:800;min-height:44px;white-space:nowrap;font-size:13.5px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.dapp{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px;text-align:center}
+.dapp i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font:800 20px Sora;font-style:normal}
+.dapp b{font-size:14px}.dapp small{color:var(--mute);font-size:12px}
+/* sheet */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(5,20,28,.5);display:none;align-items:flex-end;justify-content:center}
+.ov.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sheet::before{content:'';display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet h3{font-size:21px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.x{border:0;background:var(--sand);width:40px;height:40px;border-radius:50%;font-size:18px;flex:none}
+.f{display:block;margin-top:12px}.f span{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.f input,.f textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;font-size:16px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);width:max-content}
+.step button{border:0;background:none;width:46px;height:46px;font-size:22px;font-weight:700;color:var(--tq2)}
+.step b{min-width:36px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600;min-height:42px}
+.chips button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.tot{display:flex;justify-content:space-between;font:700 17px Sora;margin:16px 0 0}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;background:#1fa855;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:15px;font-size:16px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.foot{text-align:center;color:var(--mute);font-size:13px;padding:28px 16px 8px}
+.foot button{border:0;background:none;color:var(--tq2);font-weight:700;text-decoration:underline;min-height:44px}
+.items{margin:0;padding:0 16px 14px 34px;columns:2;column-gap:18px;font-size:14px;color:var(--mute)}.items li{break-inside:avoid;margin:2px 0}
+.insta{display:flex;align-items:center;gap:12px;margin:10px 12px 0;padding:12px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700}.insta i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(45deg,#f9a03f,#d6336c,#7d3cbf);color:#fff;font-style:normal;flex:none}.insta i svg{width:22px;height:22px}.insta small{display:block;color:var(--mute);font-weight:500}.insta b{margin-left:auto;color:var(--tq2)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpi{background:var(--bg);border-radius:14px;padding:10px}
+.kpi small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{font:800 clamp(17px,5vw,22px) Sora;white-space:nowrap}
+.rq{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rq b{white-space:nowrap}
+/* QR card */
+.card{margin:12px auto 0;width:100%;max-width:340px;background:#fffaf2;color:#0f2530;border-radius:22px;padding:20px;text-align:center;border:1px solid #eadfcd;box-shadow:0 14px 30px -18px rgba(0,0,0,.4)}
+.card .tag{font:700 12px Figtree;letter-spacing:.2px;color:var(--pink)}
+.card h4{font:800 24px Sora;margin:4px 0 2px}
+.card .qr{background:#fff;border-radius:16px;padding:10px;margin:14px auto;width:200px;height:200px;border:1px solid #eee}
+.card .qr svg{width:100%;height:100%;display:block}
+.card .lines{font-size:13px;line-height:1.5}
+.card .wf{margin-top:12px;background:#0b4f6c;color:#fff;border-radius:12px;padding:8px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none}
+.toast.on{opacity:1}
+.view{display:none}.view.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body *{visibility:hidden}#printCard,#printCard *{visibility:visible}#printCard{position:fixed;left:50%;top:30px;transform:translateX(-50%);box-shadow:none}}
+</style>
+<meta name="robots" content="noindex, follow">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><i>K</i><span id="topName"></span><span class="sec-chip" id="secChip"></span></div>
+    <div class="langs" id="langs"></div>
+  </header>
+
+  <section class="hero" aria-label="Villa">
+    <svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b58a"/><stop offset=".45" stop-color="#f9d7a6"/><stop offset=".8" stop-color="#a9dfe0"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fb3bf"/><stop offset="1" stop-color="#0b4f6c"/></linearGradient>
+        <linearGradient id="pool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8af0f0"/><stop offset="1" stop-color="#14a5c2"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#efe6d6"/></linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6dc"/><stop offset=".6" stop-color="#ffe2a6"/><stop offset="1" stop-color="#ffe2a6" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="400" height="360" fill="url(#sky)"/>
+      <circle cx="300" cy="96" r="70" fill="url(#sun)"/><circle cx="300" cy="96" r="28" fill="#fff4d6"/>
+      <path d="M0 150 Q50 108 110 128 T220 118 T330 112 T400 120 V180 H0Z" fill="#7aa99a" opacity=".7"/>
+      <path d="M0 168 Q70 128 160 152 T300 140 T400 148 V196 H0Z" fill="#4c8a7a"/>
+      <path d="M-10 186 Q60 160 120 176 T240 172 V200 H-10Z" fill="#3a7568"/>
+      <rect y="192" width="400" height="58" fill="url(#sea)"/>
+      <g fill="#fff" opacity=".45" class="shine"><rect x="40" y="206" width="46" height="2" rx="1"/><rect x="160" y="218" width="70" height="2" rx="1"/><rect x="280" y="203" width="56" height="2" rx="1"/><rect x="250" y="230" width="40" height="2" rx="1"/></g>
+      <g transform="translate(270 186)"><path d="M-10 14 h36 l-6 7 h-26z" fill="#fff"/><path d="M8 -12 v26 M8 -10 l14 22 h-14z" stroke="#fff" stroke-width="1.6" fill="#fff"/></g>
+      <rect y="246" width="400" height="114" fill="#ecdfc8"/>
+      <path d="M0 246 h400 v6 h-400z" fill="#d9c8ab"/>
+      <g>
+        <rect x="120" y="158" width="170" height="92" fill="url(#wall)"/>
+        <path d="M110 160 L205 118 L300 160Z" fill="#c95a3f"/><path d="M110 160 L205 118 L205 124 L118 162Z" fill="#a9452f"/>
+        <rect x="120" y="160" width="170" height="7" fill="#e4d9c6"/>
+        <rect x="138" y="182" width="30" height="40" rx="2" fill="#26647b"/><rect x="190" y="182" width="30" height="66" rx="2" fill="#1b4f62"/><rect x="242" y="182" width="30" height="40" rx="2" fill="#26647b"/>
+        <rect x="138" y="182" width="30" height="6" fill="#3d7f96"/><rect x="242" y="182" width="30" height="6" fill="#3d7f96"/>
+        <rect x="196" y="190" width="8" height="10" rx="1" fill="#f6c768" opacity=".9"/>
+        <path d="M280 158 q30 -10 44 10 q-18 -6 -28 4 q6 -12 -16 -14z" fill="#d6336c"/><circle cx="304" cy="170" r="9" fill="#e45b8f"/><circle cx="292" cy="162" r="6" fill="#d6336c"/><circle cx="314" cy="160" r="5" fill="#f07ba3"/>
+        <path d="M120 250 v-24 q-14 -4 -16 8 q-2 -14 -14 -10 q8 6 4 26z" fill="#2f7a5c"/>
+      </g>
+      <rect x="96" y="266" width="220" height="50" rx="10" fill="url(#pool)"/>
+      <rect x="96" y="266" width="220" height="7" rx="4" fill="#ffffff" opacity=".55"/>
+      <g fill="#fff" opacity=".6" class="shine"><rect x="120" y="284" width="34" height="2" rx="1"/><rect x="210" y="296" width="50" height="2" rx="1"/></g>
+      <g transform="translate(330 296)"><rect x="-4" y="-2" width="44" height="9" rx="4" fill="#fff"/><path d="M14 -2 v-26" stroke="#7a5a3a" stroke-width="2"/><path d="M-6 -26 q20 -18 40 0z" fill="#d6336c"/></g>
+      <g><rect x="58" y="160" width="7" height="104" fill="#7a5a3a"/><g fill="#2f7a5c"><path d="M61 160 q-32 -6 -48 14 q26 -16 48 -9z"/><path d="M61 160 q32 -10 50 8 q-28 -12 -50 -4z"/><path d="M61 160 q-16 -26 -2 -44 q-2 24 4 40z"/><path d="M61 160 q18 -24 40 -26 q-24 12 -38 28z"/></g></g>
+      <g><rect x="352" y="172" width="6" height="88" fill="#7a5a3a"/><g fill="#3a8a68"><path d="M355 172 q-26 -4 -40 12 q22 -14 40 -7z"/><path d="M355 172 q28 -6 42 9 q-24 -9 -42 -4z"/><path d="M355 172 q10 -22 30 -22 q-20 9 -28 24z"/></g></g>
+    </svg>
+    <div class="photos" aria-hidden="true"><img src="villa.jpg" alt="" onerror="this.remove()"><img src="manzara.jpg" alt="" onerror="this.remove()"></div>
+    <div class="stay"><span class="pill" id="stayPill"></span><span class="pill hide" id="wxPill"></span></div>
+    <div class="txt"><div class="hi" id="hello"></div><h1 id="villaName"></h1><div class="sub" id="villaSub"></div></div>
+  </section>
+  <p class="sample" id="sampleNote"></p>
+
+  <main>
+    <div class="view on" id="v-home">
+      <div class="acts" id="acts"></div>
+      <div class="wifi"><div><small id="wifiLbl"></small><b id="wifiName"></b><small id="wifiPass" style="font-size:14px;opacity:.95"></small></div><button data-act="copy" id="copyBtn"></button></div>
+      <a class="insta" id="insta" target="_blank" rel="noopener"></a>
+      <section class="sec"><h2 id="t-feat"></h2><p class="lead" id="t-featLead"></p><div class="rail" id="rail"></div></section>
+      <section class="sec"><h2 id="t-dlv"></h2><p class="lead" id="t-dlvLead"></p><div id="dlv"></div></section>
+      <section class="sec"><h2 id="t-house"></h2><p class="lead" id="t-houseLead"></p><div class="list" id="houseList"></div></section>
+    </div>
+    <div class="view" id="v-explore">
+      <section class="sec"><h2 id="t-explore"></h2><p class="lead" id="t-exploreLead"></p>
+        <div class="map" id="map"></div><div class="list" id="placeList"></div></section>
+      <section class="sec"><h2 id="t-eat"></h2><p class="lead" id="t-eatLead"></p><div class="list" id="restList"></div></section>
+    </div>
+    <div class="view" id="v-services">
+      <section class="sec"><h2 id="t-services"></h2><p class="lead" id="t-servicesLead"></p><div class="list" id="svcList"></div></section>
+    </div>
+    <div class="view" id="v-help">
+      <section class="sec"><h2 id="t-help"></h2><p class="lead" id="t-helpLead"></p>
+        <div class="list">
+          <div class="item"><h3 id="t-issue"></h3><p id="t-issueLead"></p><button class="btn pink wide" style="margin-top:12px" data-act="issue" id="b-issue"></button></div>
+          <div class="item" id="emergency"></div>
+          <div class="item check"><h3 id="t-checkout"></h3><div class="prog"><i id="progBar" style="width:0"></i></div><p id="progTxt" class="note" style="margin:0 0 4px"></p><div id="checkList"></div></div>
+          <button class="qrcta" data-act="qr" id="qrBtn"></button>
+        </div>
+      </section>
+    </div>
+    <div class="foot"><a href="index.html" style="color:inherit"><span id="t-powered"></span></a> · <button data-act="panel" id="b-panel"></button></div>
+  </main>
+</div>
+
+<nav class="nav" aria-label="Menu"><div id="nav"></div></nav><div class="navfade" aria-hidden="true"></div>
+<div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="qrcode.js"></script>
+<script>
+{
+/* ---------- Settings for this home (one block per customer) ---------- */
+const V={
+  name:'Villa The Moon',place:'Eska İncebel · Dalaman',guest:'Müller',host:'Anıl',
+  whatsapp:'905077011994',
+  waLink:'https://wa.me/message/XFDZVAKDBDVYJ1',
+  instagram:'https://www.instagram.com/villathemoon_/',insta:'@villathemoon_',
+  wifi:{ssid:'VillaTheMoon_Guest',pass:'hosgeldiniz'},checkin:'14:00',checkout:'11:00',nights:3,
+  lat:36.696,lon:28.795,address:'Örnek Mah. Defne Sok. No: 12, Dalaman / Muğla (demo adres)',rate:55.4,maps:'https://maps.app.goo.gl/WWQJjqZfG9EFNveHA',currency:'€',
+  publicUrl:'https://www.konukrehber.com/villathemoon'
+};
+const L3=(tr,en,de)=>({tr,en,de});
+const T={
+  hello:L3('Hoş geldiniz, {g} ailesi','Welcome, {g} family','Willkommen, Familie {g}'),
+  sub:L3('140 m² · göl ve deniz manzarası · havalimanına 5 dk','140 m² · lake & sea views · 5 min to the airport','140 m² · See- und Meerblick · 5 Min. zum Flughafen'),
+  eat:L3('Nerede yenir','Where to eat','Wo essen'),eatLead:L3('Bölgede çok beğenilen restoranlar.','Highly rated restaurants nearby.','Sehr beliebte Restaurants in der Nähe.'),openMap:L3('Haritada aç','Open in Maps','In Karten öffnen'),
+  dlv:L3('Yemek ve market siparişi','Food & grocery delivery','Essen & Einkauf liefern lassen'),
+  dlvLead:L3('Adresiniz hazır: kopyalayın, uygulamaya yapıştırın. Kurye kapıyı kolayca bulur.','Your address is ready: copy it and paste it into the app so the courier finds you.','Ihre Adresse ist bereit: kopieren und in der App einfügen, damit der Kurier Sie findet.'),
+  dlvAddr:L3('Teslimat adresi','Delivery address','Lieferadresse'),
+  dlvNote:L3('Kurye notu: Site girişinde güvenliğe "Villa The Moon" deyin.','Note for the courier: tell site security "Villa The Moon".','Hinweis für den Kurier: am Eingang „Villa The Moon“ nennen.'),
+  dlvCopy:L3('Kopyala','Copy','Kopieren'),dlvCopied:L3('Adres kopyalandı, uygulamaya yapıştırın','Address copied, paste it into the app','Adresse kopiert, in der App einfügen'),
+  dlvHelp:L3('Uygulama açılmadı mı? Ev sahibiniz sizin için sipariş versin.','App not working for you? Your host can order for you.','Klappt die App nicht? Ihr Gastgeber bestellt für Sie.'),
+  dlvAsk:L3('Siparişte yardım iste','Ask for help ordering','Hilfe bei der Bestellung'),
+  way:L3('tek yön','one way','einfach'),
+  incl:L3('Pakette neler var','What’s in the box','Im Paket enthalten'),
+  copiedMsg:L3('Mesaj kopyalandı — açılan sohbete yapıştırıp gönderin','Message copied — paste it into the chat that opens','Nachricht kopiert — im geöffneten Chat einfügen'),
+  follow:L3('Instagram’da takip edin','Follow us on Instagram','Folgen Sie uns auf Instagram'),
+  sample:L3('Örnek demo — bilgiler temsilidir.','Sample demo — details are illustrative.','Beispiel-Demo — Angaben sind illustrativ.'),
+  stay:L3('{n} gece · çıkışa {d}','{n} nights · check-out in {d}','{n} Nächte · Check-out in {d}'),
+  days:L3('{d} gün','{d} days','{d} Tagen'),today:L3('bugün','today','heute'),
+  wifi:L3('Wi-Fi ağı','Wi-Fi network','WLAN-Netz'),copy:L3('Kopyala','Copy','Kopieren'),copied:L3('Şifre kopyalandı','Password copied','Passwort kopiert'),
+  aRoute:L3('Yol tarifi','Directions','Route'),aHost:L3('Ev sahibi','Host','Gastgeber'),aTimes:L3('Saatler','Times','Zeiten'),aHelp:L3('Sorun','Problem','Problem'),
+  times:L3('Giriş {i} · Çıkış {o}','Check-in {i} · Check-out {o}','Check-in {i} · Check-out {o}'),
+  feat:L3('Tatilinizi güzelleştirin','Make the most of your stay','Machen Sie mehr aus Ihrem Urlaub'),featLead:L3('Ev sahibinizin seçtiği deneyimler, tek dokunuşla.','Hand-picked by your host, one tap away.','Von Ihrem Gastgeber ausgewählt, mit einem Tipp.'),
+  house:L3('Ev rehberi','House guide','Hausführer'),houseLead:L3('Evin nasıl çalıştığına dair her şey.','Everything about how the house works.','Alles über das Haus.'),
+  explore:L3('Çevreyi keşfedin','Explore the area','Umgebung entdecken'),exploreLead:L3('Ev sahibinizin yakındaki favorileri.','Your host’s favourite places nearby.','Lieblingsorte Ihres Gastgebers.'),
+  services:L3('Hizmetler','Services','Services'),servicesLead:L3('Biz ayarlayalım. Ödeme yerinde ya da ev sahibinize.','We arrange it. Pay on the spot or to your host.','Wir organisieren es. Zahlung vor Ort oder beim Gastgeber.'),
+  ask:L3('Talep et','Request','Anfragen'),pp:L3('kişi başı','per person','pro Person'),each:L3('tek sefer','one-off','einmalig'),
+  help:L3('Yardım','Help','Hilfe'),helpLead:L3('Bir sorun mu var? Hemen ilgilenelim.','Something wrong? We’ll fix it fast.','Ein Problem? Wir kümmern uns sofort.'),
+  issue:L3('Sorun bildir','Report a problem','Problem melden'),issueLead:L3('Su, elektrik, klima, havuz… Kısa bir mesaj yeter, ekip yönlendirilir.','Water, power, A/C, pool… A short note is enough, we send the team.','Wasser, Strom, Klima, Pool… Eine kurze Nachricht genügt.'),
+  emergency:L3('Acil durum','Emergency','Notfall'),checkoutT:L3('Çıkış listesi','Check-out list','Check-out-Liste'),done:L3('{n}/{t} tamamlandı','{n}/{t} done','{n}/{t} erledigt'),
+  qrT:L3('Bu sayfanın QR kartı','QR card for this page','QR-Karte dieser Seite'),qrS:L3('Yazdırıp buzdolabına asın; misafirler okutup açar.','Print it for the fridge; guests scan to open.','Ausdrucken für den Kühlschrank; Gäste scannen.'),
+  scan:L3('Misafir rehberiniz için okutun','Scan for your guest guide','Scannen für Ihren Gästeführer'),
+  scanSub:L3('Uygulama indirmeye gerek yok','No app download needed','Kein App-Download nötig'),
+  print:L3('Yazdır','Print','Drucken'),printNo:L3('Önizlemede yazdırma kapalı; yayınlanan sitede çalışır.','Printing is off in this preview; it works on the live site.','Drucken ist in der Vorschau aus; auf der Live-Seite möglich.'),
+  powered:L3('Konuk ile hazırlandı','Made with Konuk','Erstellt mit Konuk'),panel:L3('Ev sahibi paneli (demo)','Host panel (demo)','Gastgeber-Panel (Demo)'),
+  date:L3('Tarih','Date','Datum'),people:L3('Kişi sayısı','Guests','Personen'),note:L3('Not (isteğe bağlı)','Note (optional)','Notiz (optional)'),
+  send:L3('WhatsApp ile gönder','Send via WhatsApp','Per WhatsApp senden'),sent:L3('Talebiniz iletildi','Request sent','Anfrage gesendet'),
+  total:L3('Tahmini tutar','Estimated total','Geschätzter Betrag'),what:L3('Ne oldu?','What happened?','Was ist passiert?'),
+  waNote:L3('Mesaj ev sahibinizin WhatsApp hattına gider.','The message goes to your host on WhatsApp.','Die Nachricht geht per WhatsApp an Ihren Gastgeber.'),
+  nav:{home:L3('Ev','Home','Haus'),explore:L3('Keşfet','Explore','Entdecken'),services:L3('Hizmetler','Services','Services'),help:L3('Yardım','Help','Hilfe')}
+};
+const HOUSE=[
+  {i:'❄️',t:L3('Klima','Air conditioning','Klimaanlage'),d:L3('Kumanda her odada çekmecede. 24–25°C önerilir; balkon kapısı açıkken klima otomatik kapanır.','Remotes are in each room’s drawer. 24–25°C recommended; it switches off when the balcony door is open.','Fernbedienung in jeder Zimmerschublade. 24–25 °C empfohlen; schaltet bei offener Balkontür ab.')},
+  {i:'🏊',t:L3('Havuz','Pool','Pool'),d:L3('09:00–22:00 arası açık. Bakım salı ve cuma sabahı. Havuz başında cam eşya kullanmayın; cankurtaran yoktur.','Open 09:00–22:00. Maintenance Tuesday and Friday mornings. No glass by the pool; no lifeguard.','Geöffnet 09:00–22:00. Wartung Di und Fr morgens. Kein Glas am Pool; kein Bademeister.')},
+  {i:'♻️',t:L3('Çöp ve depozito','Rubbish & deposit','Müll & Pfand'),d:L3('Konteyner site girişinde, plastik ve cam mavi kutuya. Depozitolu şişeleri marketlerde iade edebilirsiniz.','Bins at the site entrance; plastic and glass in the blue bin. Deposit bottles can be returned at supermarkets.','Container am Eingang; Plastik und Glas in die blaue Tonne. Pfandflaschen im Supermarkt zurückgeben.')},
+  {i:'🔥',t:L3('Mangal','Barbecue','Grill'),d:L3('Kömür ve çakmak depoda. Rüzgârlı havalarda ve yangın uyarısı olan günlerde lütfen yakmayın.','Charcoal and lighter in the storeroom. Not on windy or wildfire-alert days, please.','Kohle und Feuerzeug im Abstellraum. Bitte nicht bei Wind oder Waldbrandwarnung.')},
+  {i:'🌙',t:L3('Ev kuralları','House rules','Hausregeln'),d:L3('Sessiz saatler 23:00–08:00. Parti ve evcil hayvan kabul edilmez. İçeride sigara içilmez.','Quiet hours 23:00–08:00. No parties or pets. No smoking indoors.','Ruhezeiten 23:00–08:00. Keine Partys oder Haustiere. Drinnen nicht rauchen.')}
+];
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const PLACES=[
+  {k:'1',x:262,y:203,c:'#e07a3f',min:'~20',walk:1,q:'Kayacık Plajı Dalaman',t:L3('Kayacık Plajı','Kayacık Beach','Strand Kayacık'),d:L3('Siteye en yakın plaj, yürüyerek yaklaşık 1,6 km. Sakin ve kalabalıktan uzak; plajda restoran var.','The closest beach, about 1.6 km on foot. Quiet and uncrowded, with a beach restaurant.','Der nächste Strand, ca. 1,6 km zu Fuß. Ruhig, mit Strandrestaurant.'),c2:L3('Yürüme mesafesi','Walkable','Zu Fuß')},
+  {k:'2',x:306,y:188,c:'#12a5a5',min:'~25',q:'Sarsala Koyu Dalaman',t:L3('Sarsala Koyu','Sarsala Bay','Sarsala-Bucht'),d:L3('Çarşaf gibi dalgasız, korunaklı bir koy; yolda Kocagöl’de manzara molası verin. Plaj biraz taşlı, deniz ayakkabısı işe yarar.','A sheltered bay with glass-calm water; stop at Kocagöl lake on the way. Slightly pebbly, water shoes help.','Geschützte Bucht mit spiegelglattem Wasser; unterwegs Halt am Kocagöl-See. Etwas steinig, Badeschuhe helfen.'),c2:L3('Koy','Bay','Bucht')},
+  {k:'3',x:290,y:150,c:'#7d63b4',min:'~15',q:'Kapıkargın Kaplıcası Dalaman',t:L3('Kapıkargın termal suları','Kapıkargın thermal springs','Thermalquellen Kapıkargın'),d:L3('Kükürtlü sıcak su kaynakları; serin akşamlarda ya da deniz sonrası rahatlamak için ideal.','Sulphur hot springs, lovely on a cool evening or after a day at the beach.','Schwefelhaltige heiße Quellen, ideal an kühlen Abenden oder nach dem Strand.'),c2:L3('Termal','Thermal','Thermal')},
+  {k:'4',x:150,y:205,c:'#0e8a8a',min:'~20',q:'Sarıgerme Plajı',t:L3('Sarıgerme Plajı','Sarıgerme Beach','Strand Sarıgerme'),d:L3('Sığ ve kumlu, çocuklar için ideal. Caretta yuvalama alanı: akşam kumsalı boş bırakın.','Shallow and sandy, great for kids. Turtle nesting area: leave the beach at dusk.','Flach und sandig, ideal für Kinder. Schildkröten-Nistgebiet: abends verlassen.'),c2:L3('Plaj','Beach','Strand')},
+  {k:'5',x:92,y:214,c:'#0b4f6c',min:'~45',q:'İztuzu Plajı Dalyan',t:L3('İztuzu ve Dalyan','İztuzu & Dalyan','İztuzu & Dalyan'),d:L3('Nehir teknesiyle kaya mezarlarının önünden İztuzu’na; günü Dalyan’da akşam yemeğiyle bitirin.','River boat past the rock tombs to İztuzu; finish with dinner in Dalyan.','Mit dem Flussboot an den Felsengräbern vorbei; Abendessen in Dalyan.'),c2:L3('Gün boyu','Day trip','Tagesausflug')},
+  {k:'6',x:350,y:124,c:'#d6336c',min:'~30',q:'Göcek Marina',t:L3('Göcek marina','Göcek marina','Marina Göcek'),d:L3('Akşam yürüyüşü, balık restoranları ve 12 Adalar tekne turlarının kalkış yeri.','Evening stroll, fish restaurants and the start of 12 Islands boat trips.','Abendspaziergang, Fischrestaurants, Start der 12-Inseln-Tour.'),c2:L3('Akşam','Evening','Abend')},
+  {k:'7',x:112,y:92,c:'#7a5a3a',min:'~55',q:'Sultaniye Kaplıcaları Köyceğiz',t:L3('Sultaniye çamur banyoları','Sultaniye mud baths','Schlammbäder Sultaniye'),d:L3('Köyceğiz gölü kıyısında; yarım günlük keyifli bir gezi.','On Lake Köyceğiz; a lovely half-day trip.','Am Köyceğiz-See; schöner Halbtagesausflug.'),c2:L3('Yarım gün','Half day','Halbtags')},
+  {k:'8',x:205,y:126,c:'#3f7f72',min:'~12',q:'Dalaman Pazarı',t:L3('Dalaman pazarı','Dalaman market','Markt Dalaman'),d:L3('Cumartesi sabahı: taze meyve, köy peyniri, zeytinyağı, bal.','Saturday morning: fresh fruit, village cheese, olive oil, honey.','Samstagmorgen: Obst, Dorfkäse, Olivenöl, Honig.'),c2:L3('Alışveriş','Shopping','Einkaufen')}
+];
+const REST=[
+  {n:'Kayacık Sahil Restaurant',a:'Kayacık',min:'~5',q:'Kayacık Sahil Restaurant Dalaman',b:L3('En yakın','Closest','Am nächsten'),d:L3('Plaj kenarında, villaya en yakın restoran. Gün batımında balık ve meze.','Right on the beach, the closest restaurant to the villa. Fish and meze at sunset.','Direkt am Strand, das nächste Restaurant. Fisch und Meze bei Sonnenuntergang.')},
+  {n:'Dalaman Anne Lezzetleri',a:'Dalaman',min:'~12',q:'Dalaman Anne Lezzetleri DAL Kafe',b:L3('Ev yemekleri','Home cooking','Hausmannskost'),d:L3('Samimi, ev usulü Türk mutfağı. Misafirlerin bölgedeki en sevdiği yemek adreslerinden.','Cosy, home-style Turkish cooking, a guest favourite in the area.','Gemütliche türkische Hausmannskost, bei Gästen sehr beliebt.')},
+  {n:'Mezegi',a:'Göcek · D-Marin',min:'~30',q:'Mezegi Göcek D-Marin',b:L3('Michelin Bib Gourmand','Michelin Bib Gourmand','Michelin Bib Gourmand'),d:L3('Marinada yatlara karşı meze ve Ege mutfağı. Kalamar-sebze tempurasını deneyin; fiyat/performans çok iyi.','Meze and Aegean dishes facing the yachts. Try the squid and vegetable tempura; great value.','Meze und ägäische Küche mit Blick auf die Yachten. Tintenfisch-Tempura probieren.')},
+  {n:'ONNO Grill & Bar',a:'Göcek Adası',min:'~30',q:'ONNO Grill Bar Göcek',b:L3('Michelin Rehberi','Michelin Guide','Guide Michelin'),d:L3('Marinadan ücretsiz tekneyle 10 dakikada adaya geçilen, özel gün akşamları için modern Akdeniz mutfağı.','A free 10-minute boat from the marina takes you to the island; modern Mediterranean for a special night.','Kostenloses Boot (10 Min.) von der Marina zur Insel; moderne Mittelmeerküche.')},
+  {n:'Can Restaurant',a:'Göcek',min:'~30',q:'Can Restaurant Göcek',b:L3('Yerel klasik','Local classic','Lokaler Klassiker'),d:L3('Limandaki köklü balıkçı; hem yerlilerin hem gezginlerin uğrak yeri.','A long-standing harbourside fish restaurant loved by locals and visitors.','Traditionsreiches Fischrestaurant am Hafen.')},
+  {n:'Kordon Restoran',a:'Dalyan',min:'~45',q:'Kordon Restoran Dalyan',b:L3('1987’den beri','Since 1987','Seit 1987'),d:L3('Nehir kıyısında, kaya mezarlarına karşı taze balık. İztuzu gününün ardından ideal.','Fresh fish by the river facing the rock tombs; perfect after a day at İztuzu.','Frischer Fisch am Fluss mit Blick auf die Felsengräber.')},
+  {n:'Yalıçapkını',a:'Dalyan',min:'~45',q:'Yalıçapkını Restaurant Dalyan',b:L3('Misafir favorisi','Guest favourite','Gästefavorit'),d:L3('Dalyan’ın en çok övülen restoranlarından; uygun fiyatlı ve özenli.','One of Dalyan’s most praised restaurants; good value and attentive.','Eines der beliebtesten Restaurants in Dalyan; gutes Preis-Leistungs-Verhältnis.')}
+];
+const ART={
+  boat:'<path d="M20 98h110l-14 18H34z" fill="#fff"/><path d="M75 30v66M75 34l38 58H75z" fill="#fff" stroke="#fff" stroke-width="3"/><path d="M75 44l-30 48h30z" fill="#ffe1ec"/><path d="M0 122q20-8 40 0t40 0 40 0 40 0" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/>',
+  transfer:'<rect x="18" y="52" width="114" height="46" rx="12" fill="#fff"/><path d="M30 52l14-22h58l18 22" fill="#fff"/><rect x="48" y="36" width="22" height="14" rx="3" fill="#bfe8ea"/><rect x="76" y="36" width="22" height="14" rx="3" fill="#bfe8ea"/><circle cx="46" cy="100" r="11" fill="#0f2530"/><circle cx="106" cy="100" r="11" fill="#0f2530"/><path d="M110 20l18-8-4 10 10 4-18 8z" fill="#fff"/>',
+  breakfast:'<circle cx="75" cy="80" r="46" fill="#fff"/><circle cx="58" cy="70" r="12" fill="#f2b544"/><path d="M80 62q18-6 26 8-10 0-26-8z" fill="#7aa952"/><rect x="62" y="88" width="34" height="12" rx="6" fill="#e9a25f"/><circle cx="90" cy="74" r="6" fill="#3b3b3b"/><circle cx="100" cy="88" r="5" fill="#3b3b3b"/>',
+  groceries:'<path d="M28 50h98l-10 58H40z" fill="#fff"/><path d="M50 50q0-26 26-26t26 26" stroke="#fff" stroke-width="6" fill="none"/><circle cx="62" cy="76" r="8" fill="#f2b544"/><circle cx="86" cy="82" r="9" fill="#d6336c"/><path d="M98 64q8-8 14 0-8 6-14 0z" fill="#7aa952"/>'
+};
+const SVC=[
+  {id:'transfer',p:25,per:'way',bg:'linear-gradient(135deg,#1f3b4d,#3d6b85)',ic:'#e3edf3',t:L3('Havalimanı transferi','Airport transfer','Flughafentransfer'),d:L3('Dalaman Havalimanı ↔ villa, yaklaşık 5 dakika. Uçuş numaranızı nota yazın, sizi kapıda karşılayalım.','Dalaman Airport ↔ villa, about 5 minutes. Add your flight number and we’ll meet you at arrivals.','Flughafen Dalaman ↔ Villa, ca. 5 Minuten. Flugnummer angeben, wir holen Sie ab.')},
+  {id:'boat',p:66,per:'pp',c:.10,bg:'linear-gradient(135deg,#0b4f6c,#12a5a5)',ic:'#e2f6f6',t:L3('Göcek 12 Adalar tekne turu','Göcek 12 Islands boat trip','Göcek 12-Inseln-Bootstour'),d:L3('Tam gün; koylarda yüzme molaları, teknede öğle yemeği, villadan alış ve dönüş dahil. İçecekler hariç.','Full day: swim stops in the bays, lunch on board, pick-up and drop-off at the villa. Drinks not included.','Ganztägig: Badestopps, Mittagessen an Bord, Abholung an der Villa. Getränke extra.')},
+  {id:'groceries',p:49,per:'each',c:.15,bg:'linear-gradient(135deg,#b8265b,#e45b8f)',ic:'#fbe3ec',t:L3('Varış market paketi','Arrival grocery box','Ankunfts-Einkaufspaket'),d:L3('Siz gelmeden buzdolabı dolu: kahvaltılıklar, içecekler ve temel ev ürünleri. 4 kişi için 2–3 güne yeter.','Fridge stocked before you arrive: breakfast, drinks and household basics. Enough for 4 people for 2–3 days.','Kühlschrank gefüllt: Frühstück, Getränke, Haushaltsbasics. Für 4 Personen, 2–3 Tage.'),
+   items:[L3('Taze ekmek (2)','Fresh bread (2)','Frisches Brot (2)'),L3('Beyaz peynir 500 g','White cheese 500 g','Weißkäse 500 g'),L3('Kaşar peyniri 400 g','Kashar cheese 400 g','Kaşar-Käse 400 g'),L3('Siyah zeytin 500 g','Black olives 500 g','Schwarze Oliven 500 g'),L3('Sucuk 250 g','Sucuk sausage 250 g','Sucuk-Wurst 250 g'),L3('Yumurta (10)','Eggs (10)','Eier (10)'),L3('Tereyağı ve bal','Butter and honey','Butter und Honig'),L3('Domates ve salatalık','Tomatoes and cucumbers','Tomaten und Gurken'),L3('Süt 1 L','Milk 1 L','Milch 1 L'),L3('Portakal suyu 1 L','Orange juice 1 L','Orangensaft 1 L'),L3('İçme suyu 2 × 5 L','Drinking water 2 × 5 L','Trinkwasser 2 × 5 L'),L3('Çay ve Türk kahvesi','Tea and Turkish coffee','Tee und türkischer Kaffee'),L3('Tuvalet kağıdı ve kağıt havlu','Toilet paper and kitchen roll','Toilettenpapier und Küchenrolle'),L3('Bulaşık deterjanı ve çöp poşeti','Dish soap and bin bags','Spülmittel und Müllbeutel')]}
+];
+const SICO={boat:'⛵',transfer:'🚐',groceries:'🛒'};
+const ISSUES=[L3('Su','Water','Wasser'),L3('Elektrik','Power','Strom'),L3('Klima','A/C','Klima'),L3('Havuz','Pool','Pool'),L3('İnternet','Internet','Internet'),L3('Diğer','Other','Sonstiges')];
+const CHECK=[L3('Bulaşıkları makineye yerleştirin','Load the dishwasher','Spülmaschine einräumen'),L3('Çöpleri konteynere atın','Take rubbish to the bins','Müll zu den Containern'),L3('Klimaları ve ışıkları kapatın','Switch off A/C and lights','Klima und Licht aus'),L3('Kapı ve pencereleri kilitleyin','Lock doors and windows','Türen und Fenster schließen'),L3('Anahtarı kutuya bırakın','Leave the key in the box','Schlüssel in die Box')];
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=LS.get('konuk_lang',(navigator.language||'en').slice(0,2));if(!['tr','en','de'].includes(lang))lang='en';
+let view='home',checks=LS.get('konuk_checks',[]),requests=LS.get('konuk_reqs',[]),wx=null;
+const t=o=>o[lang]||o.en;
+const perL=s=>t(s.per==='pp'?T.pp:s.per==='way'?T.way:T.each);
+const tl=n=>{const v=n*V.rate;return Math.round(v/(v<1000?10:50))*(v<1000?10:50)};
+const money=(n,l=lang)=>l==='tr'?new Intl.NumberFormat('tr-TR').format(tl(n))+' TL':'€'+new Intl.NumberFormat(l==='de'?'de-DE':'en-GB').format(n);
+try{const c=JSON.parse(localStorage.getItem('konuk_rate')||'null');if(c&&c.r)V.rate=c.r}catch(e){}
+fetch('https://api.frankfurter.dev/v2/rate/EUR/TRY').then(r=>r.json()).then(j=>{if(j&&j.rate>1){V.rate=j.rate;try{localStorage.setItem('konuk_rate',JSON.stringify({r:j.rate,d:j.date}))}catch(e){};if(typeof render==='function')render()}}).catch(()=>{});
+const wa=m=>V.whatsapp?'https://wa.me/'+V.whatsapp+'?text='+encodeURIComponent(m):V.waLink;
+let lastMsg='';const copyMsg=()=>{if(V.whatsapp||!lastMsg)return;try{navigator.clipboard.writeText(lastMsg).then(()=>toast(t(T.copiedMsg)),()=>{})}catch(e){}};
+let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
+const pageUrl=()=>{try{const h=location.hostname;if(/^https?:$/.test(location.protocol)&&h&&!/claude|anthropic|usercontent|localhost/.test(h))return location.origin+location.pathname}catch(e){}return V.publicUrl};
+const svgI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={route:svgI('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),chat:svgI('<path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.8A8 8 0 1 1 21 12z"/>'),clock:svgI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),tool:svgI('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>'),
+ home:svgI('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'),explore:svgI('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),services:svgI('<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'),help:svgI('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>'),
+ qr:'<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#d6336c"/><g fill="#fff"><rect x="10" y="10" width="11" height="11" rx="2"/><rect x="27" y="10" width="11" height="11" rx="2"/><rect x="10" y="27" width="11" height="11" rx="2"/><rect x="27" y="27" width="4" height="4"/><rect x="34" y="27" width="4" height="4"/><rect x="27" y="34" width="4" height="4"/><rect x="34" y="34" width="4" height="4"/></g><g fill="#d6336c"><rect x="13" y="13" width="5" height="5"/><rect x="30" y="13" width="5" height="5"/><rect x="13" y="30" width="5" height="5"/></g></svg>'};
+/* demo stay: arrived yesterday, leaves in 2 days */
+const daysLeft=Math.max(0,V.nights-1);
+
+/* ---------- Render ---------- */
+function render(){
+ document.documentElement.lang=lang;document.title=V.name+' · '+t(T.nav.home);
+ $('#langs').innerHTML=['tr','en','de'].map(l=>`<button data-lang="${l}" class="${l===lang?'on':''}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join('');
+ $('#topName').textContent=V.name;$('#villaName').textContent=V.name;
+ $('#hello').textContent=t(T.hello).replace('{g}',V.guest);
+ $('#villaSub').textContent=V.place+' · '+t(T.sub);
+ $('#sampleNote').textContent=t(T.sample);
+ $('#stayPill').textContent='🗓️ '+t(T.stay).replace('{n}',V.nights).replace('{d}',daysLeft?t(T.days).replace('{d}',daysLeft):t(T.today));
+ if(wx){$('#wxPill').textContent=`${wx.code} ${Math.round(wx.temp)}°C`;$('#wxPill').classList.remove('hide')}
+ $('#acts').innerHTML=`<a class="act" href="${V.maps}" target="_blank" rel="noopener"><span style="color:#0b4f6c">${I.route}</span>${t(T.aRoute)}</a>
+  <a class="act" href="${wa(t(L3('Merhaba, '+V.name+' misafiriyim.','Hello, I am a guest at '+V.name+'.','Hallo, ich bin Gast in der '+V.name+'.')))}" target="_blank" rel="noopener"><span style="color:#1fa855">${I.chat}</span>${t(T.aHost)}</a>
+  <button class="act" data-act="times"><span style="color:#e07a3f">${I.clock}</span>${t(T.aTimes)}</button>
+  <button class="act" data-act="issue"><span style="color:#d6336c">${I.tool}</span>${t(T.aHelp)}</button>`;
+ $('#insta').href=V.instagram;$('#insta').innerHTML=`<i>${svgI('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>')}</i><span>${esc(V.insta)}<small>${t(T.follow)}</small></span><b>→</b>`;
+ $('#wifiLbl').textContent=t(T.wifi);$('#wifiName').textContent=V.wifi.ssid;$('#wifiPass').textContent='🔑 '+V.wifi.pass;$('#copyBtn').textContent=t(T.copy);
+ for(const k of ['feat','featLead','house','houseLead','explore','exploreLead','services','servicesLead','help','helpLead','issue','issueLead'])$('#t-'+k).textContent=t(T[k]);
+ $('#t-checkout').textContent=t(T.checkoutT);$('#b-issue').textContent=t(T.issue);$('#t-powered').textContent=t(T.powered);$('#b-panel').textContent=t(T.panel);
+ $('#rail').innerHTML=SVC.filter(s=>ART[s.id]).map(s=>`<button class="feat" data-svc="${s.id}" style="background:${s.bg}"><svg class="art" viewBox="0 0 150 150" aria-hidden="true">${ART[s.id]}</svg><h3>${esc(t(s.t))}</h3><div class="row"><div class="pr">${money(s.p)}<small>${perL(s)}</small></div><span class="go">${t(T.ask)} →</span></div></button>`).join('');
+ renderDlv();
+ $('#houseList').innerHTML=HOUSE.map((h,i)=>`<details class="acc"${i===0?' open':''}><summary><span class="em" aria-hidden="true">${h.i}</span>${esc(t(h.t))}</summary><p>${esc(t(h.d))}</p></details>`).join('');
+ $('#map').innerHTML=mapSvg();
+ const mn=lang==='tr'?'dk':'min',go=`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>`;
+ $('#placeList').innerHTML=PLACES.map(p=>`<a class="place" href="${gm(p.q)}" target="_blank" rel="noopener"><div class="pin" style="background:${p.c}"><b>${p.k}</b></div><div><h3>${esc(t(p.t))}</h3><p>${esc(t(p.d))}</p><span class="chip">${esc(t(p.c2))}</span><span class="maplink">${t(T.openMap)} ${go}</span></div><span class="drive">${p.walk?'🚶':'🚗'} ${p.min} ${mn}</span></a>`).join('');
+ $('#t-eat').textContent=t(T.eat);$('#t-eatLead').textContent=t(T.eatLead);
+ $('#restList').innerHTML=REST.map(r=>`<a class="rest" href="${gm(r.q)}" target="_blank" rel="noopener"><div class="ri" aria-hidden="true">🍽️</div><div><span class="badge">${esc(t(r.b))}</span><h3>${esc(r.n)}</h3><small>${esc(r.a)} · 🚗 ${r.min} ${mn}</small><p>${esc(t(r.d))}</p><span class="maplink">${t(T.openMap)} ${go}</span></div></a>`).join('');
+ $('#svcList').innerHTML=SVC.map(s=>`<div class="svc"><div class="ic" style="background:${s.ic};font-size:26px" aria-hidden="true">${SICO[s.id]}</div><div><h3>${esc(t(s.t))}</h3><p>${esc(t(s.d))}</p></div><div class="price">${money(s.p)}<small>${perL(s)}</small></div><button data-svc="${s.id}">${t(T.ask)}</button></div>`).join('');
+ $('#emergency').innerHTML=`<h3>🚨 ${t(T.emergency)}</h3><p><b>112</b> — ${lang==='tr'?'Ambulans, polis, itfaiye':lang==='de'?'Rettung, Polizei, Feuerwehr':'Ambulance, police, fire'}<br><b>Dalaman Devlet Hastanesi</b> — ~12 ${lang==='tr'?'dk':'min'}</p>`;
+ const n=checks.length;$('#progBar').style.width=(n/CHECK.length*100)+'%';$('#progTxt').textContent=t(T.done).replace('{n}',n).replace('{t}',CHECK.length);
+ $('#checkList').innerHTML=CHECK.map((c,i)=>`<label><input type="checkbox" data-chk="${i}" ${checks.includes(i)?'checked':''}>${esc(t(c))}</label>`).join('');
+ $('#qrBtn').innerHTML=`${I.qr}<span><b>${t(T.qrT)}</b><small>${t(T.qrS)}</small></span>`;
+ const VIEWS=['home','explore','services','help'];
+ $('#nav').innerHTML='<span class="ind" aria-hidden="true"></span>'+VIEWS.map(k=>`<button data-view="${k}" class="${k===view?'on':''}" aria-current="${k===view?'page':'false'}" aria-label="${t(T.nav[k])}">${I[k]}<span>${t(T.nav[k])}</span></button>`).join('');
+ requestAnimationFrame(()=>window.placeInd&&placeInd());
+ $('#secChip').textContent=t(T.nav[view]);$('#secChip').classList.toggle('on',view!=='home');
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
+}
+const APPS=[{n:'Yemeksepeti',s:L3('Yemek · market','Food · groceries','Essen · Einkauf'),c:'#fa0050',u:'https://www.yemeksepeti.com/'},{n:'Trendyol Go',s:L3('Yemek · market','Food · groceries','Essen · Einkauf'),c:'#f27a1a',u:'https://tgoyemek.com/'},{n:'Getir',s:L3('Market · su','Groceries · water','Einkauf · Wasser'),c:'#5d3ebc',u:'https://getir.com/'}];
+function renderDlv(){
+ $('#t-dlv').textContent=t(T.dlv);$('#t-dlvLead').textContent=t(T.dlvLead);
+ $('#dlv').innerHTML=`<div class="dlv-addr"><div><small>📍 ${t(T.dlvAddr)}</small><b>${esc(V.address)}</b><span>${esc(t(T.dlvNote))}</span></div><button data-act="addr">${t(T.dlvCopy)}</button></div>
+ <div class="apps">${APPS.map(a=>`<a class="dapp" href="${a.u}" target="_blank" rel="noopener"><i style="background:${a.c}">${a.n[0]}</i><b>${a.n}</b><small>${esc(t(a.s))}</small></a>`).join('')}</div>
+ <p class="note" style="margin-top:12px">${t(T.dlvHelp)} <a href="${wa(t(L3('Merhaba, yemek siparişi vermek istiyorum, yardımcı olur musunuz?','Hello, could you help me order food?','Hallo, können Sie mir bei einer Essensbestellung helfen?')))}" target="_blank" rel="noopener" style="color:var(--tq2);font-weight:700">${t(T.dlvAsk)} →</a></p>`;
+}
+function mapSvg(){
+ const villa={x:228,y:178},lw=Math.round(16+V.name.length*6.6);
+ return `<svg viewBox="0 0 400 300" role="img" aria-label="map">
+ <rect width="400" height="300" fill="light-dark(#e6efe9,#16302f)" style="fill:light-dark(#e3ede6,#16302f)"/>
+ <path d="M0 196 Q60 186 110 206 Q150 222 200 214 Q250 206 300 190 Q340 176 400 182 V300 H0Z" fill="#9fd6dc"/>
+ <path d="M300 190 Q320 160 345 150 Q370 142 400 150 V182 Q360 176 300 190Z" fill="#9fd6dc"/>
+ <ellipse cx="96" cy="96" rx="56" ry="28" fill="#9fd6dc"/>
+ <path d="M96 124 Q100 160 92 210" stroke="#9fd6dc" stroke-width="6" fill="none"/>
+ <g fill="#bfe3c5" opacity=".9"><circle cx="330" cy="168" r="6"/><circle cx="352" cy="162" r="4"/><circle cx="366" cy="172" r="5"/></g>
+ <path d="M60 150 Q150 150 250 160 Q290 150 318 136" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <path d="M60 150 Q150 150 250 160 Q290 150 318 136" stroke="#e7c36c" stroke-width="2.5" fill="none" stroke-dasharray="1 0"/>
+ <g font-family="Figtree" font-size="11" font-weight="700" fill="#4b6470"><text x="62" y="60">Köyceğiz</text><text x="322" y="104">Göcek</text><text x="40" y="260">Akdeniz</text><text x="226" y="114">Dalaman</text><text x="248" y="250">✈ DLM</text></g>
+ <g stroke="#0b4f6c" stroke-width="1.5" stroke-dasharray="4 4" fill="none" opacity=".5">${PLACES.map(p=>`<path d="M${villa.x} ${villa.y} L${p.x} ${p.y}"/>`).join('')}</g>
+ ${PLACES.map(p=>`<g transform="translate(${p.x} ${p.y})"><circle r="13" fill="${p.c}" stroke="#fff" stroke-width="3"/><text text-anchor="middle" y="4.5" font-family="Sora" font-weight="800" font-size="12" fill="#fff">${p.k}</text></g>`).join('')}
+ <g transform="translate(${villa.x} ${villa.y})"><circle r="22" fill="#d6336c" opacity=".18"><animate attributeName="r" values="14;26;14" dur="2.6s" repeatCount="indefinite"/></circle><circle r="12" fill="#d6336c" stroke="#fff" stroke-width="3"/><path d="M-5 2 L0 -4 L5 2 V6 H-5Z" fill="#fff"/></g>
+ <g transform="translate(${villa.x-lw-10} ${villa.y-38})"><rect width="${lw}" height="22" rx="11" fill="#0f2530"/><text x="${lw/2}" y="15" text-anchor="middle" font-family="Figtree" font-weight="700" font-size="11" fill="#fff">${esc(V.name)}</text></g>
+ <g transform="translate(370 30)" font-family="Sora" font-size="11" font-weight="800" fill="#4b6470"><path d="M0 -12 L5 4 L0 0 L-5 4Z" fill="#4b6470"/><text y="18" text-anchor="middle">N</text></g>
+ </svg>`;
+}
+
+/* ---------- Sheets ---------- */
+const open=h=>{$('#sheet').innerHTML=h;$('#ov').classList.add('open');setTimeout(()=>{const f=$('#sheet .x');f&&f.focus()},50)};
+const close=()=>$('#ov').classList.remove('open');
+let cur=null,qty=2,issueCat=0;
+function svcSheet(id){
+ cur=SVC.find(s=>s.id===id);qty=cur.per==='pp'?2:1;const today=new Date().toISOString().slice(0,10);
+ open(`<h3>${SICO[id]} ${esc(t(cur.t))}<button class="x" data-act="close" aria-label="close">✕</button></h3><p class="note">${esc(t(cur.d))}</p>
+ ${cur.items?`<details class="acc" style="margin-top:10px" open><summary style="min-height:44px;font-size:15px">${t(T.incl)}</summary><ul class="items">${cur.items.map(x=>`<li>${esc(t(x))}</li>`).join('')}</ul></details>`:''}
+ <label class="f"><span>${t(T.date)}</span><input type="date" id="fDate" value="${today}" min="${today}"></label>
+ ${cur.per==='pp'?`<div class="f"><span>${t(T.people)}</span><div class="step"><button data-q="-1" aria-label="-">−</button><b id="fQty">${qty}</b><button data-q="1" aria-label="+">+</button></div></div>`:''}
+ <label class="f"><span>${t(T.note)}</span><textarea id="fNote" rows="2"></textarea></label>
+ <div class="tot"><span>${t(T.total)}</span><span id="fTot"></span></div>
+ <a class="wa" id="fSend" href="#" target="_blank" rel="noopener">${t(T.send)}</a><p class="note">${t(T.waNote)}</p>`);
+ upd();
+}
+function upd(){
+ if(!cur||!$('#fSend'))return;const tot=cur.p*qty;$('#fTot').textContent=money(tot);if($('#fQty'))$('#fQty').textContent=qty;
+ lastMsg=`🛎️ ${V.name} — ${t(cur.t)}\n📅 ${$('#fDate').value}${cur.per==='pp'?`\n👥 ${qty}`:''}\n💶 ${money(tot)}${$('#fNote').value?`\n📝 ${$('#fNote').value}`:''}\n— ${V.guest}${lang!=='tr'?`\n\n🇹🇷 ${cur.t.tr}${cur.per==='pp'?` · ${qty} kişi`:''} · ${money(tot,'tr')}`:''}`;$('#fSend').href=wa(lastMsg);
+ $('#fSend').dataset.tot=tot;
+}
+function issueSheet(){
+ open(`<h3>🛠️ ${t(T.issue)}<button class="x" data-act="close" aria-label="close">✕</button></h3><p class="note">${t(T.what)}</p>
+ <div class="chips">${ISSUES.map((c,i)=>`<button data-cat="${i}" class="${i===issueCat?'on':''}">${esc(t(c))}</button>`).join('')}</div>
+ <label class="f"><span>${t(T.note)}</span><textarea id="iNote" rows="3"></textarea></label>
+ <a class="wa" id="iSend" href="#" target="_blank" rel="noopener">${t(T.send)}</a><p class="note">${t(T.waNote)}</p>`);updIssue();
+}
+function updIssue(){const a=$('#iSend');if(!a)return;lastMsg=`⚠️ ${V.name} — ${t(ISSUES[issueCat])}\n${$('#iNote').value||''}\n— ${V.guest}`;a.href=wa(lastMsg)}
+function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return '<p class="note">QR</p>'}}
+function qrSheet(){
+ const url=pageUrl();
+ open(`<h3>${t(T.qrT)}<button class="x" data-act="close" aria-label="close">✕</button></h3><p class="note">${t(T.qrS)}</p>
+ <div class="card" id="printCard"><div class="tag">${esc(V.place.toUpperCase())}</div><h4>${esc(V.name)}</h4>
+ <div class="lines"><b>${T.scan.tr}</b><br>${T.scan.en} · ${T.scan.de}</div>
+ <div class="qr">${qrSvg(url)}</div><div class="lines" style="opacity:.75">${t(T.scanSub)}</div>
+ <div class="wf">📶 ${esc(V.wifi.ssid)} · 🔑 ${esc(V.wifi.pass)}</div></div>
+ <p class="note" style="text-align:center;word-break:break-all">${esc(url)}</p>
+ <button class="btn wide" data-act="print">🖨️ ${t(T.print)}</button>`);
+}
+function panelSheet(){
+ const demo=[{s:'boat',v:264,d:'12.07'},{s:'transfer',v:25,d:'10.07'},{s:'groceries',v:49,d:'09.07'},{s:'transfer',v:25,d:'13.07'},{s:'boat',v:132,d:'14.07'}];
+ const all=[...requests.map(r=>({...r,live:1})),...demo].filter(r=>SVC.find(x=>x.id===r.s));
+ const sum=all.reduce((a,r)=>a+r.v,0),com=Math.round(all.reduce((a,r)=>a+r.v*(SVC.find(x=>x.id===r.s).c||0),0)),own=all.filter(r=>r.s==='transfer').reduce((a,r)=>a+r.v,0);
+ const L=(tr,en,de)=>lang==='tr'?tr:lang==='de'?de:en;
+ open(`<h3>📊 ${L('Ev sahibi paneli','Host panel','Gastgeber-Panel')}<button class="x" data-act="close" aria-label="close">✕</button></h3>
+ <p class="note">${L('Bu ev · bu hafta (örnek veri + bu cihazdan gönderilen talepler)','This home · this week (sample data + requests from this device)','Dieses Haus · diese Woche (Beispieldaten + Anfragen von diesem Gerät)')}</p>
+ <div class="kpis"><div class="kpi"><small>${L('Talep','Requests','Anfragen')}</small><b>${all.length}</b></div><div class="kpi"><small>${L('Hizmet cirosu','Service sales','Serviceumsatz')}</small><b>${money(sum)}</b></div><div class="kpi"><small>${L('Komisyonunuz','Your commission','Ihre Provision')}</small><b>${money(com)}</b></div></div>
+ <div style="margin-top:10px">${all.map(r=>{const v=SVC.find(x=>x.id===r.s);return `<div class="rq"><span>${SICO[r.s]} ${esc(t(v.t))}${r.live?` <span class="chip" style="margin:0;background:var(--pink);color:#fff">${L('yeni','new','neu')}</span>`:''}<br><small style="color:var(--mute)">${esc(r.d)} · ${v.c?L('komisyon','commission','Provision')+' %'+Math.round(v.c*100):L('kendi hizmetiniz','your own service','eigener Service')}</small></span><b>${money(r.v)}</b></div>`}).join('')}</div>
+ <p class="note">${L('Tekne turunda %10, market paketinde %15 komisyon; transfer sizin kendi hizmetiniz (bu hafta ','Boat trips earn 10%, grocery boxes 15%; transfers are your own service (this week ','Bootstouren 10 %, Einkaufspakete 15 %; Transfers sind Ihr eigener Service (diese Woche ')}${money(own)}).</p>
+ <a class="btn wide" style="display:block;text-align:center;text-decoration:none;margin-top:14px;padding-top:14px" href="kayit.html">${L('Kendi işletmeniz için Konuk kurun →','Set up Konuk for your property →','Konuk für Ihre Unterkunft einrichten →')}</a>`);
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.lang){lang=d.lang;LS.set('konuk_lang',lang);render();return}
+ if(d.view){if(d.view===view){window.scrollTo({top:0,behavior:'smooth'});return}const order=['home','explore','services','help'],dir=order.indexOf(d.view)>order.indexOf(view)?'fromR':'fromL';view=d.view;render();const el=$('#v-'+view);el.classList.remove('fromR','fromL');void el.offsetWidth;el.classList.add(dir);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}window.scrollTo({top:0});return}
+ if(d.svc){svcSheet(d.svc);return}
+ if(d.q){qty=Math.min(20,Math.max(1,qty+ +d.q));upd();return}
+ if(d.cat!==undefined){issueCat=+d.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('on',+x.dataset.cat===issueCat));updIssue();return}
+ if(d.act==='close'){close();return}
+ if(d.act==='issue'){issueSheet();return}
+ if(d.act==='panel'){panelSheet();return}
+ if(d.act==='qr'){qrSheet();return}
+ if(d.act==='times'){toast(t(T.times).replace('{i}',V.checkin).replace('{o}',V.checkout));return}
+ if(d.act==='print'){try{window.print()}catch(err){}setTimeout(()=>toast(t(T.printNo)),400);return}
+ if(d.act==='addr'){const txt=`${V.address}\n${t(T.dlvNote)}\n${V.maps}`;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(t(T.dlvCopied))).catch(()=>toast(V.address));return}
+ if(d.act==='copy'){const p=V.wifi.pass;(navigator.clipboard?navigator.clipboard.writeText(p):Promise.reject()).then(()=>toast(t(T.copied))).catch(()=>toast('🔑 '+p));return}
+ if(b.id==='fSend'){upd();copyMsg();requests.unshift({s:cur.id,v:+b.dataset.tot,d:$('#fDate').value.split('-').reverse().slice(0,2).join('.')});LS.set('konuk_reqs',requests.slice(0,20));setTimeout(()=>{close();toast(t(T.sent))},300);return}
+ if(b.id==='iSend'){updIssue();copyMsg();setTimeout(()=>{close();toast(t(T.sent))},300);return}
+});
+document.addEventListener('input',e=>{if(['fDate','fNote'].includes(e.target.id))upd();if(e.target.id==='iNote')updIssue()});
+document.addEventListener('change',e=>{const i=e.target.dataset.chk;if(i===undefined)return;const n=+i;checks=e.target.checked?[...new Set([...checks,n])]:checks.filter(x=>x!==n);LS.set('konuk_checks',checks);render()});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+render();
+/* bottom bar: hide while scrolling down, come back on the way up (like X) */
+/* bottom bar stays visible */
+/* live weather on the published site (silently skipped where blocked) */
+fetch(`https://api.open-meteo.com/v1/forecast?latitude=${V.lat}&longitude=${V.lon}&current=temperature_2m,weather_code`).then(r=>r.json()).then(j=>{const c=j.current;if(!c)return;const w=c.weather_code;wx={temp:c.temperature_2m,code:w<=1?'☀️':w<=3?'⛅':w<=67?'🌧️':'🌦️'};render()}).catch(()=>{});
+}
+</script>
+<script>
+function placeInd(){const b=document.querySelector('#nav button.on'),ind=document.querySelector('#nav .ind');if(b&&ind){ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft-6}px)`}}
+(()=>{let y=scrollY,mini=false;const nav=document.querySelector('.nav'),fade=document.querySelector('.navfade');
+ const set=m=>{if(m===mini)return;mini=m;nav.classList.toggle('mini',m);fade.classList.toggle('mini',m);placeInd();setTimeout(placeInd,320)};
+ addEventListener('scroll',()=>{const d=scrollY-y;if(Math.abs(d)<6)return;
+  if(d>0&&scrollY>140)set(true);else if(d<0)set(false);y=scrollY},{passive:true});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-view]'))set(false)});
+ addEventListener('resize',placeInd);placeInd();})();
+</script>
+</body>
+</html>
