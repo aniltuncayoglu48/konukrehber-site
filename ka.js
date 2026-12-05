@@ -8,6 +8,10 @@
   var KEY = 'kr_consent';
   var on = !!(CFG.GA4_ID || CFG.PIXEL_ID);
   var debug = /[?&]kr_debug=1/.test(location.search);
+  /* Ekip cihazı: bir kez ?kr_internal=1 ile açılınca bu cihazın ziyaretleri GA4'te "internal" işaretlenir
+     (GA4 dahili trafik filtresiyle raporlardan çıkar) ve Meta'ya hiç gönderilmez. ?kr_internal=0 geri alır. */
+  try{ var mi=location.search.match(/[?&]kr_internal=([01])/); if(mi){ if(mi[1]==='1') localStorage.setItem('kr_internal','1'); else localStorage.removeItem('kr_internal'); } }catch(e){}
+  var internal = false; try{ internal = localStorage.getItem('kr_internal')==='1'; }catch(e){}
   var loaded = false;
   function get(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
   function set(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
@@ -31,9 +35,10 @@
       var s=document.createElement('script'); s.async=1;
       s.src='https://www.googletagmanager.com/gtag/js?id='+CFG.GA4_ID; document.head.appendChild(s);
       gtag('js', new Date());
-      gtag('config', CFG.GA4_ID, debug?{debug_mode:true}:{});
+      var gc={}; if(debug) gc.debug_mode=true; if(internal) gc.traffic_type='internal';
+      gtag('config', CFG.GA4_ID, gc);
     }
-    if (CFG.PIXEL_ID){
+    if (CFG.PIXEL_ID && !internal){
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', CFG.PIXEL_ID); metaEvent('PageView');
     }
