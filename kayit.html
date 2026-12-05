@@ -114,7 +114,7 @@ textarea{min-height:84px;resize:vertical}
       <label class="f"><span>İşletme / villa adı <em>*</em></span><input type="text" name="isletme_adi" required placeholder="ör. Villa The Moon"></label>
       <div class="g2">
         <label class="f"><span>Yetkili adı soyadı <em>*</em></span><input type="text" name="yetkili" required autocomplete="name"></label>
-        <label class="f"><span>Kaç ev / birim?</span><input type="number" name="birim_sayisi" min="1" value="1" inputmode="numeric"></label>
+        <label class="f"><span>Kaç ev / birim?</span><input type="number" name="birim_sayisi" min="1" max="40" value="1" inputmode="numeric"></label>
       </div>
       <div class="g2">
         <label class="f"><span>WhatsApp numarası <em>*</em></span><input type="tel" name="whatsapp" required placeholder="+90 5xx xxx xx xx" autocomplete="tel"></label>
@@ -244,6 +244,7 @@ textarea{min-height:84px;resize:vertical}
     <fieldset data-sec>
       <legend><b>8</b>Dil ve son adım</legend>
       <label class="f"><span>Misafirleriniz çoğunlukla hangi dilleri konuşuyor?</span></label>
+      <p class="hint">Rehber standart olarak Türkçe, İngilizce ve Almanca hazırlanır (üçü seçili gelir; istemediğinizi kaldırabilirsiniz). Rusça veya Arapça seçerseniz bu dilleri de eklemek için sizinle ayrıca görüşürüz.</p>
       <div class="seg">
         <label><input type="checkbox" name="diller" value="Türkçe" checked><span>Türkçe</span></label>
         <label><input type="checkbox" name="diller" value="İngilizce" checked><span>İngilizce</span></label>
