@@ -93,25 +93,88 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;width:58px;height:58px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(0,0,0,.5)}
 .fab svg{width:30px;height:30px}
 
+.links{align-items:center}
+.dd{position:relative}
+.ddb{background:none;border:0;font:inherit;font-weight:600;font-size:15px;color:var(--mute);cursor:pointer;padding:10px 0;display:flex;align-items:center;gap:4px}
+.ddb:hover,.links a:hover{color:var(--ink)}
+.ddm{display:none;position:absolute;top:100%;left:-18px;padding-top:6px;z-index:30}
+.ddm .in{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;min-width:320px;box-shadow:0 24px 48px -24px rgba(11,79,108,.35)}
+.dd:hover .ddm,.dd.open .ddm,.dd:focus-within .ddm{display:block}
+.ddm a{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.ddm a:hover,.ddm a:focus-visible{background:var(--sand)}
+.ddm i{font-style:normal;width:36px;height:36px;border-radius:11px;background:var(--sand);display:grid;place-items:center;flex:none;font-size:18px}
+.ddm a:hover i{background:#fff}
+.ddm b{display:block;font:700 15px Sora}.ddm small{display:block;color:var(--mute);font-size:13.5px;line-height:1.35;margin-top:2px}
+.nr{display:flex;align-items:center;gap:8px}
+.mb{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center;padding:0}
+.mb span,.mb span::before,.mb span::after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:.2s}
+.mb span::before,.mb span::after{content:'';position:absolute;left:0}.mb span::before{top:-6px}.mb span::after{top:6px}
+nav.open .mb span{background:transparent}nav.open .mb span::before{top:0;transform:rotate(45deg)}nav.open .mb span::after{top:0;transform:rotate(-45deg)}
+.mm{display:none;border-top:1px solid var(--line);background:var(--bg);padding:8px 20px 18px}
+nav.open .mm{display:block}
+.mm .grp{font:700 12px Figtree;letter-spacing:1.5px;text-transform:uppercase;color:var(--tq);margin:12px 0 4px}
+.mm a{display:flex;gap:12px;align-items:center;padding:11px 4px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.mm a i{font-style:normal;width:32px;height:32px;border-radius:10px;background:var(--sand);display:grid;place-items:center}
+.mm a small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+@media(max-width:720px){.mb{display:grid}.nr .btn{display:none}}
+a.card{display:block;color:inherit;transition:border-color .15s,transform .15s}a.card:hover{border-color:var(--tq);transform:translateY(-2px)}a.card p b{color:var(--sea)}
+
 .crumb{font-size:14px;color:var(--mute);padding-top:18px}.crumb a{color:var(--mute)}
-.lp-hero{padding:30px 0 20px}.lp-hero h1{font-size:clamp(34px,5.2vw,54px);margin:12px 0 16px}
+.lp-hero{padding:30px 0 60px}.lp-hero .ph img{height:auto}.lp-hero h1{font-size:clamp(34px,5.2vw,54px);margin:12px 0 16px}
 .lp-hero p.l{font-size:19px;color:var(--mute);max-width:58ch;margin:0 0 24px}
-.two{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}@media(max-width:860px){.two{grid-template-columns:1fr}}
 .prose h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 12px}.prose p,.prose li{color:#33464f}.prose ul{padding-left:20px}.prose li{margin:6px 0}
 .msg{background:#e7f8ee;border:1px solid #bfe7cf;border-radius:16px;padding:14px 16px;font:15px/1.5 ui-monospace,Menlo,monospace;white-space:pre-line;color:#123}
 .shot{display:grid;grid-template-columns:1fr 1fr;gap:14px}.shot img{width:100%;border-radius:22px;border:6px solid #0a0f12;display:block}
 .pbox{background:#fff;border:2px solid var(--pink);border-radius:22px;padding:22px}.pbox .now{font:800 32px Sora}.pbox .now small{font:600 15px Figtree;color:var(--mute)}
 .rel{display:flex;gap:10px;flex-wrap:wrap}.rel a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;text-decoration:none;font-size:15px}
+
+.links{align-items:center}
+.dd{position:relative}
+.ddb{background:none;border:0;font:inherit;font-weight:600;font-size:15px;color:var(--mute);cursor:pointer;padding:10px 0;display:flex;align-items:center;gap:4px}
+.ddb:hover,.links a:hover{color:var(--ink)}
+.ddm{display:none;position:absolute;top:100%;left:-18px;padding-top:6px;z-index:30}
+.ddm .in{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;min-width:320px;box-shadow:0 24px 48px -24px rgba(11,79,108,.35)}
+.dd:hover .ddm,.dd.open .ddm,.dd:focus-within .ddm{display:block}
+.ddm a{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.ddm a:hover,.ddm a:focus-visible{background:var(--sand)}
+.ddm i{font-style:normal;width:36px;height:36px;border-radius:11px;background:var(--sand);display:grid;place-items:center;flex:none;font-size:18px}
+.ddm a:hover i{background:#fff}
+.ddm b{display:block;font:700 15px Sora}.ddm small{display:block;color:var(--mute);font-size:13.5px;line-height:1.35;margin-top:2px}
+.nr{display:flex;align-items:center;gap:8px}
+.mb{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center;padding:0}
+.mb span,.mb span::before,.mb span::after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:.2s}
+.mb span::before,.mb span::after{content:'';position:absolute;left:0}.mb span::before{top:-6px}.mb span::after{top:6px}
+nav.open .mb span{background:transparent}nav.open .mb span::before{top:0;transform:rotate(45deg)}nav.open .mb span::after{top:0;transform:rotate(-45deg)}
+.mm{display:none;border-top:1px solid var(--line);background:var(--bg);padding:8px 20px 18px}
+nav.open .mm{display:block}
+.mm .grp{font:700 12px Figtree;letter-spacing:1.5px;text-transform:uppercase;color:var(--tq);margin:12px 0 4px}
+.mm a{display:flex;gap:12px;align-items:center;padding:11px 4px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.mm a i{font-style:normal;width:32px;height:32px;border-radius:10px;background:var(--sand);display:grid;place-items:center}
+.mm a small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+@media(max-width:720px){.mb{display:grid}.nr .btn{display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Konuk Rehber","item":"https://www.konukrehber.com/"},{"@type":"ListItem","position":2,"name":"Bungalov ve tesis rehberi","item":"https://www.konukrehber.com/bungalov-tesis-misafir-rehberi"}]},{"@type":"WebPage","name":"Bungalov ve Tesis Misafir Rehberi · Her Birime Ayrı QR | Konuk Rehber","url":"https://www.konukrehber.com/bungalov-tesis-misafir-rehberi","inLanguage":"tr","description":"Bungalov, apart ve küçük tatil tesisleri için dijital misafir rehberi: her birime ayrı QR ve Wi-Fi, talepler birim adıyla WhatsApp'a. TR/EN/DE, kurulum bizden.","isPartOf":{"@type":"WebSite","name":"Konuk Rehber","url":"https://www.konukrehber.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Birimlerin fiyatları ve özellikleri farklı, sorun olur mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Bilgi formunda her birim ayrı kart olarak girilir: oda, kapasite, havuz, Wi-Fi ve birime özel not. Rehberde her birim kendi bilgisini gösterir."}},{"@type":"Question","name":"Personelim WhatsApp'tan nasıl ayırt edecek?","acceptedAnswer":{"@type":"Answer","text":"Her talep mesajının ilk satırında birimin adı yazar (ör. \"Bungalov 3\"). Mesajı gören kişi hangi birime gideceğini hemen anlar."}},{"@type":"Question","name":"15'ten fazla birimim var.","acceptedAnswer":{"@type":"Answer","text":"Daha büyük tesisler ve çok sayıda ev yöneten işletmeler için ajans paketiyle birim başına fiyatlandırıyoruz; WhatsApp'tan yazın, birlikte bakalım."}},{"@type":"Question","name":"Misafir kahvaltıyı kartla ödeyebilir mi?","acceptedAnswer":{"@type":"Answer","text":"POS cihazınız varsa evet. Rehberde \"Kart (POS)\" seçeneği görünür; misafir talebinde nasıl ödeyeceğini seçer, ödemeyi siz alırsınız."}}]}]}</script>
 <script src="/ka.js" defer></script>
 </head>
 <body>
-<nav><div class="w">
+<nav id="nav"><div class="w">
   <a class="logo" href="/"><i>K</i>Konuk Rehber</a>
-  <div class="links"><a href="/#nasil">Nasıl çalışır</a><a href="/#fiyat">Fiyatlar</a><a href="/#sss">Sorular</a></div>
-  <a class="btn p sm" href="/villathemoon">Demoyu aç</a>
-</div></nav>
+  <div class="links">
+    <div class="dd" id="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="ddm">Çözümler <span aria-hidden="true">▾</span></button>
+      <div class="ddm" id="ddm"><div class="in"><a href="/villa-misafir-rehberi"><i>🏡</i><span><b>Villa sahipleri</b><small>Tek villaya özel rehber ve QR kart</small></span></a><a href="/bungalov-tesis-misafir-rehberi" aria-current="page"><i>🛖</i><span><b>Bungalov ve tesisler</b><small>Her birime ayrı QR, talepler birim adıyla</small></span></a><a href="/acente-coklu-villa-rehberi"><i>🗂️</i><span><b>Kiralama acenteleri</b><small>Her villaya ayrı rehber, talepler doğru kişiye</small></span></a></div></div></div>
+    <a href="/#nasil">Nasıl çalışır</a><a href="/#fiyat">Fiyatlar</a><a href="/#sss">Sorular</a>
+  </div>
+  <div class="nr"><a class="btn p sm" href="/villathemoon">Demoyu aç</a><button class="mb" id="mb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mm"><span></span></button></div>
+</div>
+<div class="mm" id="mm"><div class="grp">Çözümler</div><a href="/villa-misafir-rehberi"><i>🏡</i><span>Villa sahipleri<small>Tek villaya özel rehber ve QR kart</small></span></a><a href="/bungalov-tesis-misafir-rehberi"><i>🛖</i><span>Bungalov ve tesisler<small>Her birime ayrı QR, talepler birim adıyla</small></span></a><a href="/acente-coklu-villa-rehberi"><i>🗂️</i><span>Kiralama acenteleri<small>Her villaya ayrı rehber, talepler doğru kişiye</small></span></a><div class="grp">Konuk Rehber</div><a href="/#nasil">Nasıl çalışır</a><a href="/#fiyat">Fiyatlar</a><a href="/#sss">Sık sorulanlar</a><a href="/villathemoon">Canlı demo</a><a href="/kayit">Ücretsiz kurulum</a></div>
+</nav>
+<script>(function(){var n=document.getElementById('nav'),b=document.getElementById('mb'),d=document.getElementById('dd'),db=d.querySelector('.ddb');
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç')});
+db.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');db.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');db.setAttribute('aria-expanded',false)}});
+n.querySelectorAll('.mm a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){d.classList.remove('open');n.classList.remove('open')}})})();</script>
 <div class="w crumb"><a href="/">Konuk Rehber</a> › Bungalov ve tesis rehberi</div>
 <header class="lp-hero"><div class="w two">
   <div>
@@ -119,9 +182,9 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <h1>Bungalov ve tesisler için dijital misafir rehberi</h1>
     <p class="l">Altı bungalovunuz var; ikisi özel havuzlu, dördü ortak havuzlu, her birinin Wi-Fi'ı farklı. Konuk Rehber her birime ayrı rehber ve QR kart hazırlar; ortak bilgiler (kahvaltı saati, havuz kuralları, plajlar) tek yerden yönetilir.</p>
     <div class="cta"><a class="btn p" href="/villathemoon">Canlı demoyu deneyin →</a><a class="btn g" href="/kayit">Ücretsiz kurulum</a></div>
-    <div class="trust"><span>📱 Uygulama gerekmez</span><span>🌍 TR · EN · DE</span><span>💬 Talepler WhatsApp'ınıza</span></div>
+    <div class="trust"><span>✓ Uygulama gerekmez</span><span>✓ Türkçe · İngilizce · Almanca</span><span>✓ Talepler WhatsApp'ınıza</span></div>
   </div>
-  <div class="shot" aria-hidden="true"><img src="/img/demo-home.jpg" alt="" width="390" height="844"><img src="/img/demo-hizmet.jpg" alt="" width="390" height="844" style="margin-top:40px"></div>
+  <div class="phones" aria-hidden="true"><div class="ph a"><img src="/img/demo-home.jpg" alt="" width="390" height="844"></div><div class="ph b"><img src="/img/demo-kesfet.jpg" alt="" width="390" height="844"></div></div>
 </div></header>
 <section style="padding:44px 0"><div class="w prose" style="max-width:860px"><h2>Her birim kendi rehberini görür</h2><ul><li><b>Birime özel:</b> birim adı, Wi-Fi ağı ve şifresi, havuz (özel ya da ortak), kapasite ve birime özel notlar.</li><li><b>Tesiste ortak:</b> giriş-çıkış saatleri, resepsiyon ya da anahtar teslimi, kahvaltı ve havuz saatleri, plaj ve restoran önerileri.</li><li><b>Kopyala-düzelt kurulum:</b> aynı tipteki birimleri bilgi formunda tek tuşla çoğaltırsınız; sadece farklı olanı değiştirirsiniz.</li></ul></div></section><section style="padding:44px 0"><div class="w prose" style="max-width:860px"><h2>Talep hangi bungalovdan geldi?</h2><p>Misafir talebi WhatsApp'ınıza birimin adıyla gelir. "Bungalov 3 — Havalimanı transferi" ya da "Bungalov 5 — Klima çalışmıyor" mesajını gören personeliniz nereye gideceğini hemen bilir. Tek WhatsApp numarası yeterlidir.</p></div></section><section style="padding:44px 0"><div class="w prose" style="max-width:860px"><h2>Tesisinize ek gelir</h2><p>Köy kahvaltısı servisi, tekne turu, transfer, ara temizlik, geç çıkış: misafir rehberde fiyatıyla görür ve tek dokunuşla ister. Ödemeyi siz alırsınız: nakit, POS cihazınızla kart, havale ya da ödeme linki. Rehberde yalnızca kabul ettiğiniz yollar görünür.</p></div></section>
 <section style="padding:44px 0"><div class="w two" style="max-width:860px">

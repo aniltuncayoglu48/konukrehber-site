@@ -93,17 +93,55 @@ footer{padding:30px 0 40px;color:var(--mute);font-size:14px}
 footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;width:58px;height:58px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(0,0,0,.5)}
 .fab svg{width:30px;height:30px}
+
+.links{align-items:center}
+.dd{position:relative}
+.ddb{background:none;border:0;font:inherit;font-weight:600;font-size:15px;color:var(--mute);cursor:pointer;padding:10px 0;display:flex;align-items:center;gap:4px}
+.ddb:hover,.links a:hover{color:var(--ink)}
+.ddm{display:none;position:absolute;top:100%;left:-18px;padding-top:6px;z-index:30}
+.ddm .in{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;min-width:320px;box-shadow:0 24px 48px -24px rgba(11,79,108,.35)}
+.dd:hover .ddm,.dd.open .ddm,.dd:focus-within .ddm{display:block}
+.ddm a{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.ddm a:hover,.ddm a:focus-visible{background:var(--sand)}
+.ddm i{font-style:normal;width:36px;height:36px;border-radius:11px;background:var(--sand);display:grid;place-items:center;flex:none;font-size:18px}
+.ddm a:hover i{background:#fff}
+.ddm b{display:block;font:700 15px Sora}.ddm small{display:block;color:var(--mute);font-size:13.5px;line-height:1.35;margin-top:2px}
+.nr{display:flex;align-items:center;gap:8px}
+.mb{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center;padding:0}
+.mb span,.mb span::before,.mb span::after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:.2s}
+.mb span::before,.mb span::after{content:'';position:absolute;left:0}.mb span::before{top:-6px}.mb span::after{top:6px}
+nav.open .mb span{background:transparent}nav.open .mb span::before{top:0;transform:rotate(45deg)}nav.open .mb span::after{top:0;transform:rotate(-45deg)}
+.mm{display:none;border-top:1px solid var(--line);background:var(--bg);padding:8px 20px 18px}
+nav.open .mm{display:block}
+.mm .grp{font:700 12px Figtree;letter-spacing:1.5px;text-transform:uppercase;color:var(--tq);margin:12px 0 4px}
+.mm a{display:flex;gap:12px;align-items:center;padding:11px 4px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.mm a i{font-style:normal;width:32px;height:32px;border-radius:10px;background:var(--sand);display:grid;place-items:center}
+.mm a small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+@media(max-width:720px){.mb{display:grid}.nr .btn{display:none}}
+a.card{display:block;color:inherit;transition:border-color .15s,transform .15s}a.card:hover{border-color:var(--tq);transform:translateY(-2px)}a.card p b{color:var(--sea)}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Konuk Rehber","url":"https://www.konukrehber.com/","logo":"https://www.konukrehber.com/img/logo-imza.png","email":"info@konukrehber.com","sameAs":["https://www.instagram.com/konukrehber/"],"areaServed":[{"@type":"AdministrativeArea","name":"Muğla"},{"@type":"Country","name":"Türkiye"}],"contactPoint":{"@type":"ContactPoint","telephone":"+90-507-701-19-94","contactType":"sales","availableLanguage":["Turkish","English","German"]}},{"@type":"SoftwareApplication","name":"Konuk Rehber","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["tr","en","de"],"description":"Kiralık villa, bungalov ve tatil tesisleri için tek QR kodla açılan TR/EN/DE dijital misafir rehberi.","offers":{"@type":"Offer","price":"990","priceCurrency":"TRY"},"url":"https://www.konukrehber.com/"},{"@type":"WebSite","name":"Konuk Rehber","url":"https://www.konukrehber.com/","inLanguage":"tr"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Misafir bir uygulama indirmek zorunda mı?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Rehber bir web sayfası; misafir linke dokunur ya da QR kodu okutur, telefonunda hemen açılır. Üyelik de yok."}},{"@type":"Question","name":"Airbnb'de zaten ev kılavuzu var, farkı ne?","acceptedAnswer":{"@type":"Answer","text":"Airbnb kılavuzunu sadece Airbnb misafirleri görür. Konuk Rehber Booking, sahibinden ve doğrudan gelen misafire de aynı linkle ulaşır; 3 dilde açılır ve transfer, tekne turu gibi talepleri WhatsApp'ınıza iletir."}},{"@type":"Question","name":"Bilgileri ya da fiyatları nasıl değiştiririm?","acceptedAnswer":{"@type":"Answer","text":"Bize WhatsApp'tan yazmanız yeterli, aynı gün güncelliyoruz. Wi-Fi şifresi, saatler, hizmet fiyatları, yeni bir öneri… Sınırsız."}},{"@type":"Question","name":"Birden fazla evim ya da bungalovum var, nasıl oluyor?","acceptedAnswer":{"@type":"Answer","text":"Her ev veya bungalov için ayrı rehber ve ayrı QR kart hazırlarız; Wi-Fi, havuz ve kurallar birime göre değişir. Misafir talepleri birimin adıyla gelir (ör. “Bungalov 3 — Havalimanı transferi”), böylece hangi evden geldiğini hemen görürsünüz. Ajanslar için her villanın talepleri ilgili sorumlunun WhatsApp'ına da yönlendirilebilir."}},{"@type":"Question","name":"Hizmetlerin ödemesini kim alıyor?","acceptedAnswer":{"@type":"Answer","text":"Siz. Misafir talebi fiyatıyla WhatsApp'ınıza gelir; ödemeyi her zamanki gibi size yapar: nakit, kart (POS cihazınız), havale ya da ödeme linki. Rehberde yalnızca sizin kabul ettiğiniz ödeme yolları görünür. Anlaştığınız firmalardan komisyonunuz tamamen sizde kalır."}},{"@type":"Question","name":"İptal edebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet, taahhüt yok. İstediğiniz ay bırakırsınız; o aydan sonra ücret alınmaz."}},{"@type":"Question","name":"Hangi bölgelerde çalışıyorsunuz?","acceptedAnswer":{"@type":"Answer","text":"Dalaman, Ortaca, Göcek, Fethiye, Köyceğiz ve Dalyan başta olmak üzere Muğla. Kurulum uzaktan yapıldığı için Türkiye'nin her yerinden çalışabiliriz."}}]}]}</script>
 <script src="/ka.js" defer></script>
 </head>
 <body>
-<nav><div class="w">
-  <a class="logo" href="#"><i>K</i>Konuk Rehber</a>
-  <div class="links"><a href="#nasil">Nasıl çalışır</a><a href="#fiyat">Fiyatlar</a><a href="#sss">Sorular</a></div>
-  <a class="btn p sm" href="villathemoon.html">Demoyu aç</a>
-</div></nav>
+<nav id="nav"><div class="w">
+  <a class="logo" href="/"><i>K</i>Konuk Rehber</a>
+  <div class="links">
+    <div class="dd" id="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="ddm">Çözümler <span aria-hidden="true">▾</span></button>
+      <div class="ddm" id="ddm"><div class="in"><a href="/villa-misafir-rehberi"><i>🏡</i><span><b>Villa sahipleri</b><small>Tek villaya özel rehber ve QR kart</small></span></a><a href="/bungalov-tesis-misafir-rehberi"><i>🛖</i><span><b>Bungalov ve tesisler</b><small>Her birime ayrı QR, talepler birim adıyla</small></span></a><a href="/acente-coklu-villa-rehberi"><i>🗂️</i><span><b>Kiralama acenteleri</b><small>Her villaya ayrı rehber, talepler doğru kişiye</small></span></a></div></div></div>
+    <a href="/#nasil">Nasıl çalışır</a><a href="/#fiyat">Fiyatlar</a><a href="/#sss">Sorular</a>
+  </div>
+  <div class="nr"><a class="btn p sm" href="/villathemoon">Demoyu aç</a><button class="mb" id="mb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mm"><span></span></button></div>
+</div>
+<div class="mm" id="mm"><div class="grp">Çözümler</div><a href="/villa-misafir-rehberi"><i>🏡</i><span>Villa sahipleri<small>Tek villaya özel rehber ve QR kart</small></span></a><a href="/bungalov-tesis-misafir-rehberi"><i>🛖</i><span>Bungalov ve tesisler<small>Her birime ayrı QR, talepler birim adıyla</small></span></a><a href="/acente-coklu-villa-rehberi"><i>🗂️</i><span>Kiralama acenteleri<small>Her villaya ayrı rehber, talepler doğru kişiye</small></span></a><div class="grp">Konuk Rehber</div><a href="/#nasil">Nasıl çalışır</a><a href="/#fiyat">Fiyatlar</a><a href="/#sss">Sık sorulanlar</a><a href="/villathemoon">Canlı demo</a><a href="/kayit">Ücretsiz kurulum</a></div>
+</nav>
+<script>(function(){var n=document.getElementById('nav'),b=document.getElementById('mb'),d=document.getElementById('dd'),db=d.querySelector('.ddb');
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç')});
+db.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');db.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');db.setAttribute('aria-expanded',false)}});
+n.querySelectorAll('.mm a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){d.classList.remove('open');n.classList.remove('open')}})})();</script>
 
 <header class="hero"><div class="w">
   <div>
@@ -114,7 +152,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a class="btn p" href="villathemoon.html">Canlı demoyu deneyin →</a>
       <a class="btn g" href="kayit.html">Ücretsiz kurulum</a>
     </div>
-    <div class="trust"><span>📱 Misafir uygulama indirmez</span><span>🌍 3 dil otomatik</span><span>💬 Talepler WhatsApp'ınıza</span></div>
+    <div class="trust"><span>✓ Misafir uygulama indirmez</span><span>✓ 3 dil otomatik</span><span>✓ Talepler WhatsApp'ınıza</span></div>
   </div>
   <div class="phones" aria-hidden="true">
     <div class="ph a"><img src="img/demo-home.jpg" alt=""></div>
@@ -122,21 +160,22 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></header>
 
+<section style="padding:24px 0 40px"><div class="w">
+  <div class="sec-h"><h2>Kimler için?</h2><p>Tek villadan onlarca evi yöneten acentelere kadar.</p></div>
+  <div class="grid3">
+    <a class="card" href="/villa-misafir-rehberi" style="text-decoration:none"><div class="ic">🏡</div><h3>Villa sahipleri</h3><p>Tek villaya özel, 3 dilde rehber ve QR kart. <b>Villa sayfası →</b></p></a>
+    <a class="card" href="/bungalov-tesis-misafir-rehberi" style="text-decoration:none"><div class="ic">🛖</div><h3>Bungalov ve tesisler</h3><p>Her birime ayrı QR ve Wi-Fi, talepler birim adıyla. <b>Bungalov sayfası →</b></p></a>
+    <a class="card" href="/acente-coklu-villa-rehberi" style="text-decoration:none"><div class="ic">🗂️</div><h3>Kiralama acenteleri</h3><p>Her villaya ayrı rehber, talepler doğru kişiye. <b>Acente sayfası →</b></p></a>
+  </div>
+</div></section>
+
+
 <section><div class="w">
   <div class="sec-h"><h2>Kiralama işletmelerinin üç derdine tek çözüm</h2><p>Kendi villasını iki sezon kiraya veren biri olarak yaşadıklarımızdan yola çıktık.</p></div>
   <div class="grid3">
     <div class="card"><div class="ic">💬</div><h3>Daha az mesaj</h3><p>"Wi-Fi şifresi neydi?", "Plaj nerede?", "Kaçta çıkıyoruz?" Cevaplar misafirin cebinde, gece yarısı telefonunuz susar.</p></div>
     <div class="card"><div class="ic">💶</div><h3>Ek gelir</h3><p>Transfer, tekne turu, varış market paketi. Misafir tek dokunuşla ister, talep fiyatıyla WhatsApp'ınıza düşer, komisyon sizde kalır.</p></div>
     <div class="card"><div class="ic">⭐</div><h3>Daha iyi yorum</h3><p>Yabancı misafir kurallarınızı kendi dilinde okur. Daha az yanlış anlaşılma, daha mutlu misafir, daha iyi puan.</p></div>
-  </div>
-</div></section>
-
-<section style="padding:20px 0 56px"><div class="w">
-  <div class="sec-h"><h2>Kimler için?</h2><p>Tek villadan onlarca evi yöneten acentelere kadar.</p></div>
-  <div class="grid3">
-    <a class="card" href="/villa-misafir-rehberi" style="text-decoration:none"><div class="ic">🏡</div><h3>Villa sahipleri</h3><p>Tek villaya özel, 3 dilde rehber ve QR kart. Villa misafir rehberi →</p></a>
-    <a class="card" href="/bungalov-tesis-misafir-rehberi" style="text-decoration:none"><div class="ic">🛖</div><h3>Bungalov ve tesisler</h3><p>Her birime ayrı QR ve Wi-Fi, talepler birim adıyla. Bungalov rehberi →</p></a>
-    <a class="card" href="/acente-coklu-villa-rehberi" style="text-decoration:none"><div class="ic">🗂️</div><h3>Kiralama acenteleri</h3><p>Her villaya ayrı rehber, talepler doğru kişiye. Acente çözümü →</p></a>
   </div>
 </div></section>
 
