@@ -75,6 +75,14 @@ textarea{min-height:84px;resize:vertical}
 .done .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .err{color:var(--pink);font-size:14px;font-weight:600;margin-top:8px;display:none}
 .hidden{display:none}
+.unit{border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:12px;background:var(--bg)}
+.unit .uh{display:flex;align-items:center;gap:8px}
+.unit .uh b{width:28px;height:28px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.unit .uh input{font-weight:700;background:var(--card)}
+.ub{flex:none;width:40px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:16px}
+.unit:only-of-type .ub[data-act=del]{display:none}
+.ux{margin-top:12px;font-size:14px}.ux summary{cursor:pointer;font-weight:600;color:var(--sea)}
+.addu{width:100%;margin-top:12px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none}.toast.on{opacity:1}
 </style>
 <script src="/ka.js" defer></script>
@@ -128,17 +136,12 @@ textarea{min-height:84px;resize:vertical}
     </fieldset>
 
     <fieldset data-sec>
-      <legend><b>3</b>Ev bilgileri</legend>
-      <div class="g3">
-        <label class="f"><span>Yatak odası</span><input type="number" name="yatak_odasi" min="0" inputmode="numeric"></label>
-        <label class="f"><span>Banyo</span><input type="number" name="banyo" min="0" inputmode="numeric"></label>
-        <label class="f"><span>Kapasite (kişi)</span><input type="number" name="kapasite" min="1" inputmode="numeric"></label>
-      </div>
-      <div class="g2">
-        <label class="f"><span>Havuz</span><select name="havuz"><option value="">Seçin</option><option>Özel havuz</option><option>Ortak (site) havuzu</option><option>Yok</option></select></label>
-        <label class="f"><span>Büyüklük (m²)</span><input type="number" name="m2" min="0" inputmode="numeric"></label>
-      </div>
-      <label class="f"><span>Öne çıkanlar</span><input type="text" name="one_cikan" placeholder="ör. göl ve deniz manzarası, bahçe, mangal, plaja 15 dk yürüme"></label>
+      <legend><b>3</b>Evler / birimler</legend>
+      <p class="hint">Her ev ya da bungalov için <b>ayrı bir rehber ve QR kart</b> hazırlıyoruz. Misafir talepleri birimin adıyla gelir, örneğin <i>“🛎️ Bungalov 3 — Havalimanı transferi”</i>. Böylece hangi evden geldiğini hemen görürsünüz.</p>
+      <div id="units"></div>
+      <button class="btn ghost addu" type="button" id="addUnit">＋ Bir ev / birim daha ekle</button>
+      <textarea name="birimler" id="birimler" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
+      <p class="hint" style="margin-top:14px"><b>Tüm birimlerde ortak</b> (farklıysa birimin notuna yazın)</p>
       <div class="g2">
         <label class="f"><span>Giriş saati</span><input type="time" name="giris" value="16:00"></label>
         <label class="f"><span>Çıkış saati</span><input type="time" name="cikis" value="10:00"></label>
@@ -150,12 +153,33 @@ textarea{min-height:84px;resize:vertical}
         <label><input type="radio" name="anahtar" value="Şifreli kilit"><span>Şifreli kilit</span></label>
         <label><input type="radio" name="anahtar" value="Resepsiyon"><span>Resepsiyon</span></label>
       </div>
-      <div class="g2">
-        <label class="f"><span>Wi-Fi ağ adı</span><input type="text" name="wifi_ad" autocomplete="off"></label>
-        <label class="f"><span>Wi-Fi şifresi</span><input type="text" name="wifi_sifre" autocomplete="off"></label>
-      </div>
-      <p class="hint">Wi-Fi şifresi yalnızca misafir rehberinde ve QR kartında görünür. İsterseniz bu alanı boş bırakıp şifreyi WhatsApp'tan iletebilirsiniz.</p>
+      <p class="hint">Wi-Fi şifreleri yalnızca ilgili birimin rehberinde ve QR kartında görünür. İsterseniz boş bırakıp WhatsApp'tan iletebilirsiniz.</p>
     </fieldset>
+    <template id="unitTpl">
+      <div class="unit">
+        <div class="uh"><b class="un">1</b><input type="text" data-k="ad" placeholder="Birim adı (ör. Bungalov 1, Villa Deniz)" aria-label="Birim adı"><button type="button" class="ub" data-act="dup" title="Bu birimi kopyala" aria-label="Bu birimi kopyala">⧉</button><button type="button" class="ub" data-act="del" title="Birimi sil" aria-label="Birimi sil">✕</button></div>
+        <div class="g3">
+          <label class="f"><span>Yatak odası</span><input type="number" data-k="yatak" min="0" inputmode="numeric"></label>
+          <label class="f"><span>Banyo</span><input type="number" data-k="banyo" min="0" inputmode="numeric"></label>
+          <label class="f"><span>Kapasite (kişi)</span><input type="number" data-k="kapasite" min="1" inputmode="numeric"></label>
+        </div>
+        <div class="g2">
+          <label class="f"><span>Havuz</span><select data-k="havuz"><option value="">Seçin</option><option>Özel havuz</option><option>Ortak havuz</option><option>Yok</option></select></label>
+          <label class="f"><span>Büyüklük (m²)</span><input type="number" data-k="m2" min="0" inputmode="numeric"></label>
+        </div>
+        <label class="f"><span>Öne çıkanlar</span><input type="text" data-k="one_cikan" placeholder="ör. deniz manzarası, jakuzi, bahçe, mangal"></label>
+        <div class="g2">
+          <label class="f"><span>Wi-Fi ağ adı</span><input type="text" data-k="wifi_ad" autocomplete="off"></label>
+          <label class="f"><span>Wi-Fi şifresi</span><input type="text" data-k="wifi_sifre" autocomplete="off"></label>
+        </div>
+        <details class="ux"><summary>Bu birimin adresi farklı mı? (ajanslar için)</summary>
+          <label class="f"><span>Google Haritalar linki</span><input type="text" data-k="konum" placeholder="Bu evin konum linki"></label>
+          <label class="f"><span>Adres / site adı</span><input type="text" data-k="adres"></label>
+          <label class="f"><span>Talepler farklı bir WhatsApp'a mı gitsin?</span><input type="tel" data-k="whatsapp" placeholder="Boşsa işletmenin numarası"></label>
+        </details>
+        <label class="f"><span>Bu birime özel not</span><textarea data-k="not" placeholder="ör. Özel havuzlu, hizmet fiyatları farklı, evcil hayvan kabul…" style="min-height:60px"></textarea></label>
+      </div>
+    </template>
 
     <fieldset data-sec>
       <legend><b>4</b>Ev kuralları ve kullanım</legend>
@@ -245,6 +269,27 @@ const $=s=>document.querySelector(s),f=$('#f');
 let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
 /* service rows open when ticked */
 f.querySelectorAll('.svc .hd input').forEach(c=>c.addEventListener('change',()=>c.closest('.svc').classList.toggle('on',c.checked)));
+/* units: one card per house/bungalow; each becomes its own guide + QR */
+const UK='konuk_kayit_birimler',box=$('#units'),tpl=$('#unitTpl'),cnt=f.querySelector('[name=birim_sayisi]');
+const UL={yatak:'yatak odası',banyo:'banyo',kapasite:'kişi',havuz:'',m2:'m²',one_cikan:'Öne çıkan',wifi_ad:'Wi-Fi',wifi_sifre:'şifre',konum:'Konum',adres:'Adres',whatsapp:'WhatsApp',not:'Not'};
+const uRead=u=>Object.fromEntries([...u.querySelectorAll('[data-k]')].map(i=>[i.dataset.k,i.value.trim()]));
+function uAdd(d={},after){const n=tpl.content.firstElementChild.cloneNode(true);n.querySelectorAll('[data-k]').forEach(i=>{if(d[i.dataset.k])i.value=d[i.dataset.k]});if(d.konum||d.adres||d.whatsapp)n.querySelector('details').open=true;after?after.after(n):box.append(n);uSync();return n}
+function uSync(){const us=[...box.children];us.forEach((u,i)=>{u.querySelector('.un').textContent=i+1;const a=u.querySelector('[data-k=ad]');a.placeholder=`Birim ${i+1} adı (ör. ${['Bungalov '+(i+1),'Villa Deniz','Daire 2A'][i%3]})`});
+ if(cnt)cnt.value=us.length;
+ const list=us.map(uRead);$('#birimler').value=list.map((d,i)=>{const nm=d.ad||`Birim ${i+1}`;const parts=[];
+  if(d.yatak)parts.push(d.yatak+'+1');if(d.banyo)parts.push(d.banyo+' banyo');if(d.kapasite)parts.push(d.kapasite+' kişi');if(d.havuz)parts.push(d.havuz);if(d.m2)parts.push(d.m2+' m²');
+  const ex=['one_cikan','wifi_ad','wifi_sifre','konum','adres','whatsapp','not'].filter(k=>d[k]).map(k=>`${UL[k]}: ${d[k]}`);
+  return `${i+1}) ${nm}${parts.length?' · '+parts.join(' · '):''}${ex.length?'\n   '+ex.join(' · '):''}`}).join('\n');
+ try{localStorage.setItem(UK,JSON.stringify(list))}catch(e){}}
+box.addEventListener('input',uSync);box.addEventListener('change',uSync);
+box.addEventListener('click',e=>{const b=e.target.closest('.ub');if(!b)return;const u=b.closest('.unit');
+ if(b.dataset.act==='del'){if(box.children.length>1&&(!Object.values(uRead(u)).some(Boolean)||confirm('Bu birim silinsin mi?'))){u.remove();uSync();prog()}}
+ else{const d=uRead(u);d.ad='';d.wifi_sifre='';const n=uAdd(d,u);n.querySelector('[data-k=ad]').focus();toast('Birim kopyalandı — adını ve farklı olanları düzeltin')}});
+$('#addUnit').addEventListener('click',()=>{const n=uAdd();n.querySelector('[data-k=ad]').focus()});
+cnt&&cnt.addEventListener('change',()=>{const want=Math.max(1,Math.min(40,parseInt(cnt.value)||1));while(box.children.length<want)uAdd();
+ while(box.children.length>want&&!Object.values(uRead(box.lastElementChild)).some(Boolean))box.lastElementChild.remove();uSync()});
+try{const d=JSON.parse(localStorage.getItem(UK)||'null');if(Array.isArray(d)&&d.length)d.forEach(x=>uAdd(x));}catch(e){}
+if(!box.children.length)uAdd();
 /* progress: a section counts once any field in it has a value */
 const secs=[...f.querySelectorAll('[data-sec]')];
 function prog(){const n=secs.filter(s=>[...s.querySelectorAll('input,textarea,select')].some(i=>i.type==='checkbox'||i.type==='radio'?(i.checked&&!i.defaultChecked):(i.value&&i.value!==i.defaultValue))).length;
@@ -255,14 +300,15 @@ const KEY='konuk_kayit_taslak';
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)for(const [k,v] of d){const els=f.querySelectorAll(`[name="${CSS.escape(k)}"]`);els.forEach(el=>{if(el.type==='checkbox'||el.type==='radio'){if(el.value===v)el.checked=true}else el.value=v})};f.querySelectorAll('.svc .hd input').forEach(c=>c.closest('.svc').classList.toggle('on',c.checked));
  const kept=JSON.parse(localStorage.getItem(KEY)||'[]');if(kept.length)f.querySelectorAll('[name=diller]').forEach(c=>c.checked=kept.some(([k,v])=>k==='diller'&&v===c.value))}catch(e){}
 f.addEventListener('input',()=>{try{localStorage.setItem(KEY,JSON.stringify([...new FormData(f)].filter(([k])=>k!=='bot-field'&&k!=='form-name')))}catch(e){}});
-prog();
+uSync();prog();
 
-const LBL={tur:'Tür',isletme_adi:'İşletme',yetkili:'Yetkili',birim_sayisi:'Birim',whatsapp:'WhatsApp',eposta:'E-posta',instagram:'Instagram',konum_link:'Konum',adres:'Adres',yol_tarifi:'Yol tarifi',havalimani:'Havalimanı',otopark:'Otopark',yatak_odasi:'Yatak odası',banyo:'Banyo',kapasite:'Kapasite',havuz:'Havuz',m2:'m²',one_cikan:'Öne çıkanlar',giris:'Giriş',cikis:'Çıkış',anahtar:'Anahtar',wifi_ad:'Wi-Fi',wifi_sifre:'Wi-Fi şifre',kurallar:'Kurallar',kullanim:'Kullanım',cop_havuz:'Çöp/havuz',cikis_listesi:'Çıkış listesi',h_diger:'Diğer hizmetler',odeme:'Ödeme',plajlar:'Plajlar',restoranlar:'Restoranlar',market_pazar:'Market/pazar',sorun_kisi:'Sorun bildirimi',hastane:'Hastane',usta:'Usta',diller:'Diller',notlar:'Notlar'};
+const LBL={tur:'Tür',isletme_adi:'İşletme',yetkili:'Yetkili',birim_sayisi:'Birim',whatsapp:'WhatsApp',eposta:'E-posta',instagram:'Instagram',konum_link:'Konum',adres:'Adres',yol_tarifi:'Yol tarifi',havalimani:'Havalimanı',otopark:'Otopark',giris:'Giriş',cikis:'Çıkış',anahtar:'Anahtar',kurallar:'Kurallar',kullanim:'Kullanım',cop_havuz:'Çöp/havuz',cikis_listesi:'Çıkış listesi',h_diger:'Diğer hizmetler',odeme:'Ödeme',plajlar:'Plajlar',restoranlar:'Restoranlar',market_pazar:'Market/pazar',sorun_kisi:'Sorun bildirimi',hastane:'Hastane',usta:'Usta',diller:'Diller',notlar:'Notlar'};
 const SV={transfer:'🚐 Transfer',tekne:'⛵ Tekne turu',market:'🛒 Market paketi',kahvalti:'🥐 Kahvaltı',temizlik:'🧺 Temizlik',gec_cikis:'🕑 Geç çıkış',arac:'🚗 Araç'};
 function summary(){
  const fd=new FormData(f),out=['📋 KONUK — İŞLETME BİLGİLERİ',''],multi={};
  for(const [k,v] of fd){if(!v||k==='form-name'||k==='bot-field'||k==='kvkk'||k.startsWith('h_')&&k!=='h_diger')continue;(multi[k]=multi[k]||[]).push(v)}
  for(const k in LBL)if(multi[k])out.push(`${LBL[k]}: ${multi[k].join(', ')}`);
+ if(fd.get('birimler'))out.push('','EVLER / BİRİMLER:',fd.get('birimler'));
  const sv=Object.keys(SV).filter(k=>fd.get('h_'+k)==='evet');
  if(sv.length){out.push('','HİZMETLER:');for(const k of sv)out.push(`${SV[k]}: ${[fd.get(`h_${k}_fiyat`),fd.get(`h_${k}_birim`)||fd.get(`h_${k}_saat`),fd.get(`h_${k}_kim`),fd.get(`h_${k}_not`)].filter(Boolean).join(' · ')}`)}
  return out.join('\n');
@@ -271,13 +317,13 @@ f.addEventListener('submit',async e=>{
  e.preventDefault();
  if(!f.checkValidity()){$('#err').style.display='block';const bad=f.querySelector(':invalid');bad&&bad.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>bad&&bad.focus({preventScroll:true}),400);return}
  $('#err').style.display='none';
- const text=summary();let saved=false;
+ uSync();const text=summary();let saved=false;
  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});saved=r.ok;if(saved&&window.krTrack)krTrack('signup_complete')}catch(err){}
  $('#sum').textContent=text;
  $('#waBtn').href=CONTACT.whatsapp?`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`:CONTACT.waLink;
  $('#doneTxt').textContent=saved?'Bilgileriniz kaydedildi. Rehberinizin ilk taslağını 24 saat içinde WhatsApp’tan gönderiyoruz. Fotoğrafları da WhatsApp’tan iletebilirsiniz.':'Son bir adım: özeti WhatsApp’tan gönderin, rehberinizi 24 saat içinde hazırlayalım.';
  f.style.display='none';$('#sendBar').style.display='none';document.querySelector('.prog').style.display='none';$('#done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
- if(saved){try{localStorage.removeItem(KEY)}catch(e){}}
+ if(saved){try{localStorage.removeItem(KEY);localStorage.removeItem(UK)}catch(e){}}
 });
 const copy=()=>{const t=$('#sum').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Özet kopyalandı'),()=>toast('Kopyalanamadı; metni seçip kopyalayın'))};
 $('#copy').addEventListener('click',copy);
