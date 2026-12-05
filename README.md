@@ -8,3 +8,4 @@ Konuk Rehber tanıtım sitesi ve canlı demo rehberi (statik site, Netlify).
 - `_headers` — güvenlik ve önbellek başlıkları
 
 Yayın: `main` dalına her push Netlify'da canlı yayın yapar (15 kredi). Değişiklikler toplu gönderilir.
+
