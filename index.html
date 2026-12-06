@@ -23,6 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
+#fiyat{scroll-margin-top:84px}
 /* Konuk Rehber landing: speaks to property owners, warm and concrete. Same palette as the guest guide. */
 :root{color-scheme:light;--bg:#f7f3ec;--card:#fff;--ink:#0f2530;--mute:#5b6d75;--line:#e8e1d5;--sea:#0b4f6c;--tq:#12a5a5;--pink:#d6336c;--sand:#f0e7d8}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
@@ -243,5 +244,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){d.classList
 </div></footer>
 
 <a class="fab" href="https://wa.me/905077011994?text=Merhaba%2C%20Konuk%20Rehber%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<script>
+/* Instagram linkleri "#" işaretini %23 olarak kodluyor; fiyat bağlantısı her durumda fiyat bölümünü açsın */
+(function(){try{
+ var q=decodeURIComponent(location.search||'').toLowerCase();
+ if(!(location.hash==='#fiyat'||/[?&](goto|bolum)=fiyat/.test(q)||/utm_campaign=[^&]*fiyat/.test(q)))return;
+ function go(){var el=document.getElementById('fiyat');if(!el)return;var nav=document.querySelector('nav');var off=(nav?nav.offsetHeight:0)+8;window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'})}
+ if(document.readyState==='complete')setTimeout(go,150);else window.addEventListener('load',function(){setTimeout(go,150)});
+}catch(e){}})();
+</script>
 </body>
 </html>
