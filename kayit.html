@@ -85,6 +85,10 @@ textarea{min-height:84px;resize:vertical}
 .unit:only-of-type .ub[data-act=del]{display:none}
 .ux{margin-top:12px;font-size:14px}.ux summary{cursor:pointer;font-weight:600;color:var(--sea)}
 .addu{width:100%;margin-top:12px}
+.help{position:fixed;left:12px;right:12px;bottom:84px;max-width:560px;margin:0 auto;background:var(--card,#fff);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:14px 44px 14px 16px;z-index:8;display:none;font-size:15px;line-height:1.4}
+.help.on{display:block;animation:hin .3s ease}@keyframes hin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.help b{display:block;margin-bottom:4px}.help a{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#25D366;color:#fff;font-weight:700;padding:9px 14px;border-radius:999px;text-decoration:none;font-size:14px}
+.help button{position:absolute;top:8px;right:8px;border:0;background:transparent;font-size:22px;line-height:1;color:var(--mute);cursor:pointer;padding:6px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none}.toast.on{opacity:1}
 </style>
 <script src="/ka.js" defer></script>
@@ -272,6 +276,8 @@ textarea{min-height:84px;resize:vertical}
 
 <div class="send" id="sendBar"><div><small id="sendTxt">Bilgilerinizi sonra her zaman değiştirebilirsiniz.</small><button class="btn" form="f" type="submit">Gönder</button></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="help" id="help" role="dialog" aria-live="polite"><button type="button" aria-label="Kapat" id="helpX">×</button><b>Takıldığınız bir yer mi var?</b>WhatsApp'tan yazın, formu birlikte 2 dakikada dolduralım. Bilgileriniz bu cihazda kayıtlı; istediğiniz zaman kaldığınız yerden devam edebilirsiniz.<br><a id="helpWa" href="https://wa.me/905077011994?text=Merhaba%2C%20Konuk%20Rehber%20kay%C4%B1t%20formunu%20doldururken%20yard%C4%B1m%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yardım al</a></div>
+
 
 <script>
 {
@@ -340,6 +346,25 @@ const copy=()=>{const t=$('#sum').textContent;(navigator.clipboard?navigator.cli
 $('#copy').addEventListener('click',copy);
 $('#waBtn').addEventListener('click',()=>{if(!CONTACT.whatsapp){copy();toast('Özet kopyalandı — açılan sohbete yapıştırın')}});
 }
+</script>
+<script>
+/* Form yardım hatırlatıcısı: yalnızca bu cihazda çalışır, hiçbir veri gönderilmez */
+(function(){
+ var f=document.getElementById('f'),h=document.getElementById('help');if(!f||!h)return;
+ var started=false,shown=false,done=false,idle,hiddenAt=0;
+ try{shown=sessionStorage.getItem('kr_help')==='1'}catch(e){}
+ function show(why){if(shown||done||!started)return;if(document.querySelector('[aria-label="Çerez tercihi"]')){setTimeout(function(){show(why)},2000);return}shown=true;h.classList.add('on');try{sessionStorage.setItem('kr_help','1')}catch(e){}if(window.krTrack)krTrack('form_help_shown',{reason:why})}
+ function hide(){h.classList.remove('on')}
+ function arm(){clearTimeout(idle);idle=setTimeout(function(){show('idle')},45000)}
+ f.addEventListener('input',function(){if(!started){started=true}arm()});
+ f.addEventListener('submit',function(){done=true;hide();clearTimeout(idle)});
+ document.addEventListener('visibilitychange',function(){if(document.hidden){hiddenAt=Date.now()}else if(hiddenAt&&Date.now()-hiddenAt>8000){show('return')}});
+ document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)show('exit')});
+ document.getElementById('helpX').addEventListener('click',hide);
+ document.getElementById('helpWa').addEventListener('click',hide);
+ /* taslakla geri dönen ziyaretçi: formda kayıtlı bilgi varsa başlamış say */
+ try{if(localStorage.getItem('konuk_kayit_taslak')||localStorage.getItem('konuk_kayit_birimler')){started=true;arm()}}catch(e){}
+})();
 </script>
 </body>
 </html>
